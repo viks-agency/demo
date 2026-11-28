@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шестерня — автосервис в Мытищах: ТО и шиномонтаж (демо-проект)</title>
+<meta name="description" content="Демо-сайт автосервиса «Шестерня»: ориентир стоимости ТО, прайс, шиномонтаж, контакты. Данные вымышлены.">
+<link rel="icon" href="data:,">
+<!--
+  DEMO-04 / auto-1 (T-0029) — демо-страница VIKS AI AGENCY.
+  «Шестерня» — вымышленный автосервис. Адрес, телефон, цены и отзывы — заглушки.
+  Шрифт Inter — локальная копия из 05_Готовые_Работы/fonts (SIL OFL 1.1). Заголовки — системный Bahnschrift (Windows) с запасными шрифтами.
+-->
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(Inter-400-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(Inter-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2212,U+2215}
+:root{
+  --navy:#12284A; --navy2:#1C3A66; --steel:#E9EDF2; --paper:#F7F8FA; --white:#fff;
+  --ink:#16202C; --muted:#4A5868; --line:#CBD3DD;
+  --orange:#F47B20; --orange-ink:#A84500; --wa:#1E6B43; --tg:#1F5F99;
+  --head:"Bahnschrift Condensed","Bahnschrift SemiBold Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif-condensed,"Inter",sans-serif;
+  --body:"Inter","Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0 0 .4em;letter-spacing:-.005em}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:var(--navy2)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* demo strip */
+.demo{background:var(--orange);color:#1A1205;font-size:14px;font-weight:600;text-align:center;padding:7px 16px}
+
+/* header */
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--orange)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-size:26px;font-weight:700;min-height:44px}
+.logo svg{flex:none}
+.top nav{margin-left:auto;display:flex;gap:22px}
+.top nav a{color:#DCE5F0;text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+.top nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.top .phone{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;min-width:44px;justify-content:center}
+@media (max-width:880px){.top nav{display:none}.top .phone{margin-left:auto}}
+@media (max-width:420px){.top .phone .t{display:none}.top .phone{padding:0 6px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body)}
+.btn-o{background:var(--orange);color:#1A1205}
+.btn-o:hover{background:#FF8D36}
+.btn-line{border-color:#fff;color:#fff;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-tg{background:var(--tg);color:#fff}
+.btn-call{background:var(--navy);color:#fff}
+.btn svg{flex:none}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:56px 0 72px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.hero h1{font-size:clamp(44px,7.4vw,92px);text-transform:none;margin-bottom:.3em}
+.hero h1 span{display:block;color:var(--orange)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#D2DCE8;max-width:34em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 30px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.2);max-width:560px}
+.facts div{padding:14px 12px 0 0}
+.facts b{display:block;font-family:var(--head);font-size:30px;line-height:1;color:#fff}
+.facts span{font-size:14px;color:#B9C6D6}
+.hero .car{display:block;width:100%;max-width:560px;height:auto;margin-top:28px;opacity:.95}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero .car{display:none}}
+
+/* calculator: styled as a work order */
+.order{background:var(--white);color:var(--ink);border-radius:8px;box-shadow:0 18px 40px rgba(5,15,30,.45);position:relative}
+.order-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 22px 14px;border-bottom:2px dashed var(--line)}
+.order-head h2{font-size:30px;margin:0}
+.order-head small{color:var(--muted);font-size:13px;text-align:right}
+.order form{padding:18px 22px 6px}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg.km{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:52px;padding:6px 4px;border:2px solid var(--line);border-radius:6px;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;background:var(--paper)}
+.seg span em{font-style:normal;font-weight:400;font-size:12px;color:var(--muted)}
+.seg input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.seg input:checked+span em{color:#C9D5E4}
+.seg input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--navy);flex:none;margin:0}
+.works{margin:0;padding:14px 22px;background:var(--steel);list-style:none;font-size:14px;color:#2A3746;columns:2;column-gap:20px}
+.works li{padding:3px 0 3px 18px;position:relative;break-inside:avoid}
+.works li::before{content:"";position:absolute;left:0;top:10px;width:9px;height:3px;background:var(--orange-ink)}
+.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 16px;padding:16px 22px 20px}
+.total .sum{font-family:var(--head);font-size:clamp(34px,5vw,44px);line-height:1;color:var(--navy)}
+.total p{margin:0;font-size:13px;color:var(--muted);max-width:26em}
+@media (max-width:420px){.works{columns:1}.seg span{font-size:13px}}
+
+/* tread divider */
+.tread{height:18px;background:repeating-linear-gradient(115deg,var(--ink) 0 10px,transparent 10px 22px),var(--steel);opacity:.9}
+
+section{padding:clamp(56px,8vw,96px) 0;scroll-margin-top:70px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;margin-bottom:32px}
+.sec-head p{max-width:30em;color:var(--muted);margin:0}
+
+/* price list */
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.price-group h3{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:4px}
+.price-group table{width:100%;border-collapse:collapse;font-size:15px}
+.price-group td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.price-group td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:16px}
+.note{margin-top:24px;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.price{grid-template-columns:1fr}}
+
+/* why */
+.why{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--navy);border-radius:8px;overflow:hidden}
+.why-grid div{padding:26px 22px;border-right:1px solid var(--line)}
+.why-grid div:last-child{border-right:0}
+.why-grid svg{display:block;margin-bottom:14px}
+.why-grid p{color:var(--muted);font-size:15px;margin:0}
+@media (max-width:960px){.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.why-grid div:nth-child(2){border-right:0}.why-grid div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.why-grid{grid-template-columns:1fr}.why-grid div{border-right:0;border-bottom:1px solid var(--line)}.why-grid div:last-child{border-bottom:0}}
+
+/* works gallery */
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.case{background:var(--navy);color:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.case svg{display:block;width:100%;height:auto;background:var(--navy2)}
+.case div{padding:16px 18px 20px}
+.case h3{font-size:21px;margin-bottom:4px}
+.case p{margin:0;font-size:14px;color:#C3CFDD}
+@media (max-width:960px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cases{grid-template-columns:1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:4px;padding:22px}
+.rev p{font-size:15px}
+.rev footer{font-size:14px;color:var(--muted)}
+.rev .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--orange-ink);margin-bottom:10px}
+@media (max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* contacts */
+.contacts{background:var(--navy);color:#fff}
+.contacts h2{color:#fff}
+.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+.c-list{list-style:none;padding:0;margin:0 0 26px}
+.c-list li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.c-list b{display:block;font-size:14px;font-weight:600;color:#B9C6D6}
+.c-list span{font-size:17px}
+.c-btns{display:flex;flex-wrap:wrap;gap:10px}
+.contacts .btn-call{background:#fff;color:var(--navy)}
+.map{position:relative;border-radius:8px;overflow:hidden;min-height:320px;background:#DDE3EA}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .btn{position:absolute;left:16px;bottom:16px}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}}
+
+footer.foot{background:#0C1C35;color:#AEBBCB;font-size:14px;padding:26px 0 90px}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* mobile action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:rgba(18,40,74,.96)}
+.bar .btn{min-height:48px;padding:10px;font-size:15px}
+@media (max-width:760px){.bar{display:grid}}
+@media (min-width:761px){footer.foot{padding-bottom:26px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .sum{transition:color .3s}
+  .sum.flash{color:var(--orange-ink)}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Демо-проект VIKS AI AGENCY — данные вымышлены</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Шестерня — на начало страницы">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#F47B20" d="M17 2h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z"/><circle cx="20" cy="20" r="7" fill="#12284A"/></svg>
+      Шестерня
+    </a>
+    <nav aria-label="Разделы">
+      <a href="#calc">Стоимость ТО</a>
+      <a href="#price">Прайс</a>
+      <a href="#works">Работы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="phone num" href="#" aria-label="Позвонить: +7 900 000-00-00">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F47B20" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      <span class="t">&nbsp;+7 900 000-00-00</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">ТО по регламенту. <span>Смета — до начала работ.</span></h1>
+      <p class="lead">Автосервис на 6 постов в Мытищах: плановое ТО, тормоза, подвеска и шиномонтаж. Сначала показываем, что и за сколько будем делать, потом берём ключи.</p>
+      <div class="acts">
+        <a class="btn btn-o" href="#contacts">Записаться на ТО</a>
+        <a class="btn btn-line" href="#calc">Посчитать стоимость</a>
+      </div>
+      <div class="facts" aria-label="Коротко о сервисе">
+        <div><b class="num">6</b><span>постов и стенд развал-схождения</span></div>
+        <div><b class="num">9–21</b><span>работаем без выходных</span></div>
+        <div><b class="num">40 мин</b><span>сезонная смена шин</span></div>
+      </div>
+      <!-- line drawing: car on a two-post lift -->
+      <svg class="car" viewBox="0 0 560 170" aria-hidden="true" fill="none" stroke="#7F9BC0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 160V30M520 160V30" stroke="#F47B20" stroke-width="4"/>
+        <path d="M40 104h70M450 104h70" stroke="#F47B20" stroke-width="4"/>
+        <path d="M95 96c4-22 18-30 44-34l58-30c18-9 36-12 60-12h70c28 0 48 6 66 20l34 24c34 4 56 12 64 30v4H95z" stroke="#DCE5F0"/>
+        <path d="M218 36l-26 28h96V30h-24c-20 0-34 2-46 6zM300 30v34h96l-26-22c-14-9-30-12-46-12z"/>
+        <circle cx="168" cy="98" r="24" stroke="#DCE5F0"/><circle cx="168" cy="98" r="10"/>
+        <circle cx="400" cy="98" r="24" stroke="#DCE5F0"/><circle cx="400" cy="98" r="10"/>
+        <path d="M20 160h520" stroke="#3E5A82"/>
+        <path d="M60 150h20M110 150h20M160 150h20M210 150h20M260 150h20M310 150h20M360 150h20M410 150h20M460 150h20" stroke="#3E5A82"/>
+      </svg>
+    </div>
+
+    <div class="order" id="calc">
+      <div class="order-head">
+        <h2>Ориентир стоимости ТО</h2>
+        <small>заказ-наряд<br>пример расчёта</small>
+      </div>
+      <form id="calcForm" onsubmit="return false">
+        <fieldset>
+          <legend>Класс автомобиля</legend>
+          <div class="seg">
+            <label><input type="radio" name="cls" value="0"><span>Малый<em>Solaris, Polo</em></span></label>
+            <label><input type="radio" name="cls" value="1" checked><span>Средний<em>Camry, Tiguan</em></span></label>
+            <label><input type="radio" name="cls" value="2"><span>Большой<em>Prado, X5</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Пробег по регламенту, тыс. км</legend>
+          <div class="seg km">
+            <label><input type="radio" name="km" value="15" checked><span class="num">15</span></label>
+            <label><input type="radio" name="km" value="30"><span class="num">30</span></label>
+            <label><input type="radio" name="km" value="45"><span class="num">45</span></label>
+            <label><input type="radio" name="km" value="60"><span class="num">60</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Добавить к визиту</legend>
+          <label class="chk"><input type="checkbox" name="tires"> Сезонная смена шин с балансировкой</label>
+          <label class="chk"><input type="checkbox" name="pads"> Замена передних тормозных колодок</label>
+        </fieldset>
+      </form>
+      <ul class="works" id="works" aria-label="Что входит в работы"></ul>
+      <div class="total">
+        <div>
+          <div class="sr-only" id="sumLabel">Ориентировочная стоимость с запчастями</div>
+          <div class="sum num" id="sum" aria-live="polite" aria-describedby="sumLabel">—</div>
+        </div>
+        <p>Работа и расходники, пример для демо. Точную смету даём после осмотра и подбора запчастей по VIN.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="tread" aria-hidden="true"></div>
+
+<section id="price" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="price-h">Прайс на основные работы</h2>
+      <p>Цены за работу, без запчастей. Это пример для демо-сайта: у реального сервиса здесь будет его прайс.</p>
+    </div>
+    <div class="price">
+      <div class="price-group">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#12284A" d="M7 3h10l2 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7zm1.2 2L7 7h10l-1.2-2zM9 10v2h6v-2z"/></svg>Техобслуживание</h3>
+        <table><tbody>
+          <tr><td>Замена масла и масляного фильтра</td><td class="num">от 900 ₽</td></tr>
+          <tr><td>Замена воздушного и салонного фильтров</td><td class="num">от 600 ₽</td></tr>
+          <tr><td>Замена свечей зажигания (4 шт.)</td><td class="num">от 1 200 ₽</td></tr>
+          <tr><td>Замена тормозной жидкости</td><td class="num">от 1 500 ₽</td></tr>
+        </tbody></table>
+      </div>
+      <div class="price-group">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#12284A" stroke-width="3"/><circle cx="12" cy="12" r="3" fill="#12284A"/></svg>Шиномонтаж</h3>
+        <table><tbody>
+          <tr><td>Сезонная смена, 4 колеса R13–R16</td><td class="num">от 2 400 ₽</td></tr>
+          <tr><td>Сезонная смена, 4 колеса R17–R20</td><td class="num">от 3 200 ₽</td></tr>
+          <tr><td>Ремонт прокола жгутом</td><td class="num">от 500 ₽</td></tr>
+          <tr><td>Хранение шин, сезон</td><td class="num">от 3 000 ₽</td></tr>
+        </tbody></table>
+      </div>
+      <div class="price-group">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#12284A" stroke-width="2"/><path fill="#12284A" d="M3 9h7v6H3z"/></svg>Тормоза и подвеска</h3>
+        <table><tbody>
+          <tr><td>Замена колодок, одна ось</td><td class="num">от 1 500 ₽</td></tr>
+          <tr><td>Замена дисков и колодок, одна ось</td><td class="num">от 2 800 ₽</td></tr>
+          <tr><td>Замена амортизатора, 1 шт.</td><td class="num">от 1 800 ₽</td></tr>
+          <tr><td>Развал-схождение</td><td class="num">от 2 000 ₽</td></tr>
+        </tbody></table>
+      </div>
+      <div class="price-group">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#12284A" d="M4 5h16v11H4zm2 2v7h12V7zM9 18h6v2H9z"/></svg>Диагностика</h3>
+        <table><tbody>
+          <tr><td>Компьютерная диагностика</td><td class="num">от 1 000 ₽</td></tr>
+          <tr><td>Осмотр подвески на подъёмнике</td><td class="num">бесплатно при ТО</td></tr>
+          <tr><td>Проверка перед покупкой авто</td><td class="num">от 2 500 ₽</td></tr>
+          <tr><td>Заправка кондиционера</td><td class="num">от 2 200 ₽</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <p class="note">Все цены на странице — пример. Не являются публичной офертой.</p>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="why-h">Как мы работаем</h2></div>
+    <div class="why-grid">
+      <div>
+        <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="3" fill="none" stroke="#12284A" stroke-width="3"/><path d="M15 16h18M15 24h18M15 32h10" stroke="#F47B20" stroke-width="3"/></svg>
+        <h3>Смета на руках</h3>
+        <p>До начала работ присылаем список с ценами в мессенджер. Новая позиция — только после вашего «да».</p>
+      </div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18l16-10 16 10v22H8z" fill="none" stroke="#12284A" stroke-width="3"/><path d="M18 40V26h12v14" fill="none" stroke="#F47B20" stroke-width="3"/></svg>
+        <h3>Старые детали — вам</h3>
+        <p>Снятые колодки, фильтры и свечи складываем в багажник: видно, что замена была.</p>
+      </div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="#12284A" stroke-width="3"/><path d="M24 13v12l8 5" fill="none" stroke="#F47B20" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Время по записи</h3>
+        <p>Записываем на конкретный час и называем, сколько займёт работа. ТО-15 обычно укладывается в час.</p>
+      </div>
+      <div>
+        <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21-9-4-15-11-15-21V11z" fill="none" stroke="#12284A" stroke-width="3"/><path d="M17 24l5 5 9-10" fill="none" stroke="#F47B20" stroke-width="3"/></svg>
+        <h3>Запчасти — на выбор</h3>
+        <p>Подберём оригинал или аналог по VIN, можно привезти свои. Цены на каждый вариант покажем в смете.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works" aria-labelledby="works-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="works-h">Чем занимаемся каждый день</h2>
+      <p>Иллюстрации вместо фото: на сайте реального сервиса здесь будут снимки постов и работ.</p>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <svg viewBox="0 0 280 180" role="img" aria-label="Иллюстрация: масляный фильтр и канистра масла">
+          <rect x="60" y="48" width="70" height="100" rx="10" fill="none" stroke="#DCE5F0" stroke-width="3"/>
+          <path d="M60 70h70M60 126h70" stroke="#7F9BC0" stroke-width="3"/>
+          <path d="M70 48V38h50v10" fill="none" stroke="#DCE5F0" stroke-width="3"/>
+          <path d="M160 70h50l16 16v62h-66z" fill="none" stroke="#F47B20" stroke-width="3"/>
+          <path d="M200 70v-12h-18v12M172 108h40" stroke="#F47B20" stroke-width="3"/>
+          <path d="M190 128c0-8 8-14 8-14s8 6 8 14a8 8 0 0 1-16 0z" fill="#F47B20"/>
+        </svg>
+        <div><h3>Плановое ТО</h3><p>Масло, фильтры, свечи и жидкости по регламенту производителя.</p></div>
+      </article>
+      <article class="case">
+        <svg viewBox="0 0 280 180" role="img" aria-label="Иллюстрация: колесо с протектором">
+          <circle cx="140" cy="90" r="66" fill="none" stroke="#DCE5F0" stroke-width="14" stroke-dasharray="8 6"/>
+          <circle cx="140" cy="90" r="44" fill="none" stroke="#7F9BC0" stroke-width="3"/>
+          <circle cx="140" cy="90" r="12" fill="#F47B20"/>
+          <g stroke="#DCE5F0" stroke-width="3"><path d="M140 50v26M140 104v26M100 90h26M154 90h26"/></g>
+        </svg>
+        <div><h3>Шиномонтаж</h3><p>Смена сезона, балансировка, ремонт проколов, хранение комплекта.</p></div>
+      </article>
+      <article class="case">
+        <svg viewBox="0 0 280 180" role="img" aria-label="Иллюстрация: тормозной диск и суппорт">
+          <circle cx="130" cy="92" r="60" fill="none" stroke="#DCE5F0" stroke-width="3"/>
+          <circle cx="130" cy="92" r="20" fill="none" stroke="#7F9BC0" stroke-width="3"/>
+          <g fill="#7F9BC0"><circle cx="130" cy="58" r="4"/><circle cx="164" cy="92" r="4"/><circle cx="130" cy="126" r="4"/><circle cx="96" cy="92" r="4"/></g>
+          <path d="M182 46c26 10 40 30 40 46s-14 36-40 46l-10-20c14-6 20-16 20-26s-6-20-20-26z" fill="#F47B20"/>
+        </svg>
+        <div><h3>Тормоза</h3><p>Колодки, диски, суппорты и прокачка тормозной системы.</p></div>
+      </article>
+      <article class="case">
+        <svg viewBox="0 0 280 180" role="img" aria-label="Иллюстрация: схема развал-схождения колёс">
+          <rect x="70" y="30" width="34" height="56" rx="6" fill="none" stroke="#DCE5F0" stroke-width="3" transform="rotate(-6 87 58)"/>
+          <rect x="176" y="30" width="34" height="56" rx="6" fill="none" stroke="#DCE5F0" stroke-width="3" transform="rotate(6 193 58)"/>
+          <rect x="72" y="104" width="34" height="56" rx="6" fill="none" stroke="#7F9BC0" stroke-width="3"/>
+          <rect x="174" y="104" width="34" height="56" rx="6" fill="none" stroke="#7F9BC0" stroke-width="3"/>
+          <path d="M104 58h72M106 132h68M140 58v74" stroke="#7F9BC0" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M86 10v18M194 10v18" stroke="#F47B20" stroke-width="3"/>
+        </svg>
+        <div><h3>Развал-схождение</h3><p>3D-стенд, распечатка замеров до и после регулировки.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="rev-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="rev-h">Отзывы</h2><p>Примеры отзывов для демо-страницы. Имена и тексты вымышлены.</p></div>
+    <div class="revs">
+      <article class="rev"><span class="tag">Пример отзыва</span><p>«Прислали смету в Telegram, пока я был на работе. Согласовал две позиции из трёх, остальное сделали ровно по списку».</p><footer>Андрей, Kia Rio</footer></article>
+      <article class="rev"><span class="tag">Пример отзыва</span><p>«Менял резину в пятницу вечером, записался на 19:30. Ждал минут сорок, кофе в зоне ожидания нормальный».</p><footer>Ольга, Škoda Kodiaq</footer></article>
+      <article class="rev"><span class="tag">Пример отзыва</span><p>«Перед покупкой проверили машину на подъёмнике и показали следы ремонта, о которых продавец молчал».</p><footer>Максим, Toyota RAV4</footer></article>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts" aria-labelledby="c-h">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="c-h">Запись и контакты</h2>
+      <ul class="c-list">
+        <li><div><b>Адрес</b><span>Мытищи, ул. Примерная, 1 (условный адрес)</span></div></li>
+        <li><div><b>Часы работы</b><span>Ежедневно 9:00–21:00</span></div></li>
+        <li><div><b>Телефон</b><span class="num">+7 900 000-00-00 (фиктивный)</span></div></li>
+      </ul>
+      <div class="c-btns">
+        <a class="btn btn-wa" href="#" aria-label="Написать в WhatsApp (демо-ссылка)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+        <a class="btn btn-tg" href="#" aria-label="Написать в Telegram (демо-ссылка)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4zM8.6 13.4l9.6-6.1c.5-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg>Telegram</a>
+        <a class="btn btn-call" href="#" aria-label="Позвонить: +7 900 000-00-00">Позвонить</a>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="Схема проезда (условная карта)">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="360" fill="#DDE3EA"/>
+        <g fill="#C9D2DC"><rect x="30" y="30" width="150" height="90"/><rect x="220" y="30" width="120" height="90"/><rect x="380" y="30" width="190" height="90"/><rect x="30" y="170" width="150" height="160"/><rect x="380" y="170" width="190" height="70"/><rect x="380" y="280" width="190" height="60"/></g>
+        <rect x="220" y="170" width="120" height="160" fill="#B9D7C4"/>
+        <path d="M0 145h600M200 0v360M360 0v360M360 260h240" stroke="#fff" stroke-width="18"/>
+        <path d="M0 145h600" stroke="#F4C27D" stroke-width="6"/>
+        <text x="16" y="138" font-family="Segoe UI,Arial" font-size="13" fill="#4A5868">ул. Примерная</text>
+        <g transform="translate(300 118)"><path d="M0 0c-14-18-22-30-22-42a22 22 0 0 1 44 0c0 12-8 24-22 42z" fill="#F47B20"/><circle cx="0" cy="-42" r="8" fill="#12284A"/></g>
+      </svg>
+      <a class="btn btn-o" href="#" aria-label="Открыть в картах (демо-ссылка)">Открыть в картах</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Шестерня» — вымышленный автосервис. Демо-проект VIKS AI AGENCY — данные вымышлены.</span>
+    <span>Цены и отзывы — пример.</span>
+  </div>
+</footer>
+
+<div class="bar" aria-label="Быстрая связь">
+  <a class="btn btn-o" href="#" aria-label="Позвонить: +7 900 000-00-00">Позвонить</a>
+  <a class="btn btn-wa" href="#" aria-label="Написать в WhatsApp (демо-ссылка)">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  // Illustrative TO estimate for the demo. Not real prices.
+  var mult=[1,1.2,1.45];
+  var plan={
+    15:{labor:1900,parts:4300,works:["Замена масла и фильтра","Осмотр на подъёмнике","Проверка жидкостей"]},
+    30:{labor:2900,parts:6400,works:["Замена масла и фильтра","Воздушный фильтр","Салонный фильтр","Осмотр на подъёмнике"]},
+    45:{labor:2100,parts:4700,works:["Замена масла и фильтра","Осмотр на подъёмнике","Проверка тормозов"]},
+    60:{labor:4900,parts:9800,works:["Замена масла и фильтра","Воздушный и салонный фильтры","Свечи зажигания","Тормозная жидкость"]}
+  };
+  var tires=[2400,2800,3600], pads=[3300,4100,5200];
+  var f=document.getElementById("calcForm"), out=document.getElementById("sum"), list=document.getElementById("works");
+  function r100(n){return Math.round(n/100)*100}
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+  function calc(){
+    var c=+f.querySelector("input[name=cls]:checked").value;
+    var k=f.querySelector("input[name=km]:checked").value;
+    var p=plan[k], base=(p.labor+p.parts)*mult[c], w=p.works.slice();
+    if(f.tires.checked){base+=tires[c];w.push("Смена шин и балансировка")}
+    if(f.pads.checked){base+=pads[c];w.push("Передние колодки")}
+    list.innerHTML="";
+    w.forEach(function(t){var li=document.createElement("li");li.textContent=t;list.appendChild(li)});
+    out.textContent=fmt(r100(base*.9))+"–"+fmt(r100(base*1.12))+" ₽";
+    out.classList.add("flash");setTimeout(function(){out.classList.remove("flash")},300);
+  }
+  f.addEventListener("change",calc);
+  calc();
+})();
+</script>
+</body>
+</html>

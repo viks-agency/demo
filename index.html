@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Примеры сайтов — VIKS AI AGENCY</title>
+<link rel="stylesheet" href="portfolio.css">
+<style>
+  :root{--bg:#f6f5f2;--card:#fff;--ink:#1b1b1f;--muted:#5d5d66;--line:#e4e2dc;--accent:#2f5bea}
+  @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e22;--ink:#f1f0ec;--muted:#a9a8b0;--line:#2e2e34;--accent:#7f9cff}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 16px 56px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+  .lead{color:var(--muted);max-width:640px;margin:0 0 8px}
+  .note{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:8px 0 32px}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:32px 0 12px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  a.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;min-height:44px;transition:transform .15s,border-color .15s}
+  a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--accent);outline:none}
+  .name{font-size:20px;font-weight:700}
+  .meta{font-size:14px;color:var(--muted)}
+  .tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);margin-top:6px}
+  footer{margin-top:48px;font-size:13px;color:var(--muted)}
+  @media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Примеры сайтов-визиток</h1>
+  <p class="lead">Восемь одностраничных сайтов для малого бизнеса: барбершопы, салоны красоты, автосервисы и кафе. Каждый адаптирован под телефон, с кнопками связи, ценами и картой.</p>
+  <span class="note">Демо-проекты VIKS AI AGENCY — названия, адреса, цены и телефоны вымышлены</span>
+
+  <h2>Барбершопы</h2>
+  <div class="grid">
+    <a class="card" href="barber-1.html"><span class="name">КРОМКА</span><span class="meta">Москва · тёмный, брутальный стиль</span><span class="tag">RU</span></a>
+    <a class="card" href="barber-2.html"><span class="name">Dalan Barber</span><span class="meta">Баку · светлый винтаж</span><span class="tag">RU / EN</span></a>
+  </div>
+
+  <h2>Салоны красоты</h2>
+  <div class="grid">
+    <a class="card" href="salon-1.html"><span class="name">Лунка</span><span class="meta">Санкт-Петербург · ногти, брови, ресницы</span><span class="tag">RU</span></a>
+    <a class="card" href="salon-2.html"><span class="name">Ləl</span><span class="meta">Баку · премиальный салон</span><span class="tag">RU / EN</span></a>
+  </div>
+
+  <h2>Автосервисы</h2>
+  <div class="grid">
+    <a class="card" href="auto-1.html"><span class="name">Шестерня</span><span class="meta">Мытищи · ТО и шиномонтаж, калькулятор</span><span class="tag">RU</span></a>
+    <a class="card" href="auto-2.html"><span class="name">Parıltı</span><span class="meta">Баку · детейлинг и полировка</span><span class="tag">RU / EN</span></a>
+  </div>
+
+  <h2>Кафе</h2>
+  <div class="grid">
+    <a class="card" href="cafe-1.html"><span class="name">Иртә</span><span class="meta">Казань · кафе завтраков</span><span class="tag">RU</span></a>
+    <a class="card" href="cafe-2.html"><span class="name">Zirə</span><span class="meta">Баку · восточная кухня</span><span class="tag">RU / EN</span></a>
+  </div>
+
+  <footer>VIKS AI AGENCY · сайты-визитки для малого бизнеса</footer>
+</div>
+</body>
+</html>

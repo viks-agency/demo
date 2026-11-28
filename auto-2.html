@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Parıltı — car detailing studio, Baku (demo project)">Parıltı — детейлинг-студия, Баку (демо-проект)</title>
+<meta name="description" content="Демо-сайт детейлинг-студии Parıltı в Баку: полировка, керамика, плёнка, химчистка салона. Данные вымышлены." data-en-content="Demo website of the Parıltı detailing studio in Baku: polishing, ceramic coating, PPF, interior cleaning. All data is fictional.">
+<link rel="icon" href="data:,">
+<!--
+  DEMO-04 / auto-2 (T-0029) — демо-страница VIKS AI AGENCY.
+  «Parıltı» — вымышленная детейлинг-студия. Адрес, телефон, цены, отзывы — заглушки.
+  Переводы: русский текст в разметке, английский — в data-en (элементы без вложенной разметки);
+  атрибуты — data-en-aria-label / data-en-alt / data-en-title / data-en-content. Выбор языка — localStorage.
+  Шрифт Inter — локальная копия из 05_Готовые_Работы/fonts (SIL OFL 1.1).
+-->
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(Inter-400-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(Inter-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(Inter-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+:root{
+  --petrol:#0E2A33; --deep:#0A2028; --panel:#143845; --pearl:#F2EFE9; --mist:#B7C6CC;
+  --ice:#8EE0EE; --chrome:#7E949C; --line:rgba(242,239,233,.14); --wa:#1E6B43;
+  --f:"Inter","Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--petrol);color:var(--pearl);font-family:var(--f);font-size:16px;line-height:1.6;overflow-wrap:break-word}
+h1,h2,h3{margin:0 0 .45em;font-weight:300;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5.4vw,64px);font-weight:250}
+h3{font-size:20px;font-weight:500;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:var(--ice)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+
+.demo{background:var(--pearl);color:var(--deep);text-align:center;font-size:13.5px;font-weight:600;padding:7px 14px}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(10,32,40,.92);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(6px)){header.top{background:rgba(10,32,40,.75);backdrop-filter:blur(10px)}}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:64px}
+.logo{color:var(--pearl);text-decoration:none;font-weight:600;font-size:21px;letter-spacing:.01em;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo i{display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 12%,var(--ice) 30%,#2C6B7C 70%,var(--deep) 100%)}
+.top nav{margin-left:auto;display:flex;gap:24px}
+.top nav a{color:var(--mist);text-decoration:none;font-size:15px;padding:10px 0}
+.top nav a:hover{color:var(--pearl)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px var(--f);color:var(--mist);background:transparent;border:0;border-radius:999px;min-width:44px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--pearl);color:var(--deep)}
+@media (max-width:900px){.top nav{display:none}.lang{margin-left:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:999px;font:600 16px var(--f);text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-p{background:var(--pearl);color:var(--deep)}
+.btn-p:hover{background:#fff}
+.btn-g{border-color:rgba(242,239,233,.45);color:var(--pearl)}
+.btn-g:hover{border-color:var(--pearl)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-tg{background:#1F5F99;color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 0;background:radial-gradient(120% 80% at 70% 0%,#1D4E5E 0%,var(--petrol) 55%,var(--deep) 100%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,8.6vw,120px);font-weight:200;max-width:11ch;letter-spacing:-.035em;line-height:.98}
+.hero .lead{font-size:clamp(17px,1.7vw,20px);color:var(--mist);max-width:31em;margin-top:18px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stage{position:relative;margin-top:24px}
+.stage svg{display:block;width:100%;height:auto;max-width:1240px;margin:0 auto}
+.floor{height:90px;background:linear-gradient(180deg,rgba(142,224,238,.07),transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .sweep{animation:sweep 3.2s cubic-bezier(.6,.1,.3,1) .5s both}
+  @keyframes sweep{from{transform:translateX(-520px)}to{transform:translateX(1250px)}}
+}
+@media (prefers-reduced-motion:reduce){.sweep{display:none}}
+
+section{padding:clamp(64px,9vw,120px) 0;scroll-margin-top:70px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:end;margin-bottom:44px}
+.intro p{color:var(--mist);max-width:30em;margin:0}
+@media (max-width:800px){.intro{grid-template-columns:1fr}}
+
+/* services: layers */
+.svc{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
+.layers{position:sticky;top:96px}
+.layers svg{display:block;width:100%;height:auto}
+.layers p{font-size:14px;color:var(--mist);margin-top:12px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row h3{margin:0}
+.row p{grid-column:1;margin:0;color:var(--mist);font-size:15px;max-width:34em}
+.row .pr{grid-row:1/span 2;grid-column:2;text-align:right;font-weight:300;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;white-space:nowrap}
+.row .pr small{display:block;font-size:13px;color:var(--mist);letter-spacing:0;font-weight:400}
+.svc .note{font-size:14px;color:var(--mist);margin-top:18px}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.layers{position:static;max-width:360px}}
+@media (max-width:480px){.row{grid-template-columns:1fr}.row .pr{grid-row:auto;grid-column:1;text-align:left}}
+
+/* before/after */
+.ba-sec{background:var(--deep)}
+.ba{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);height:clamp(220px,48vw,560px);background:#11313B;touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--pearl);transform:translateX(-1px);pointer-events:none}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--pearl);box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-tag{position:absolute;top:14px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(10,32,40,.75);pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px}
+.ba input:focus-visible~.handle::after{outline:3px solid var(--ice);outline-offset:3px}
+.ba-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;margin-top:16px;color:var(--mist);font-size:15px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.why div{padding:28px 24px 0 0}
+.why b{display:block;font-weight:200;font-size:44px;line-height:1;color:var(--ice);margin-bottom:14px;letter-spacing:-.03em}
+.why p{color:var(--mist);font-size:15px;margin:0}
+@media (max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.why{grid-template-columns:1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{background:var(--panel);border-radius:16px;padding:26px}
+.rev q{display:block;font-size:17px;font-weight:300;line-height:1.5;quotes:none;margin-bottom:18px}
+.rev .who{font-size:14px;color:var(--mist)}
+.rev .tag{display:inline-block;font-size:12px;color:var(--deep);background:var(--ice);border-radius:999px;padding:2px 10px;margin-bottom:14px;font-weight:600}
+@media (max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* contacts */
+.contact{background:var(--pearl);color:var(--deep)}
+.contact a{color:#0F5363}
+.contact .btn-wa,.contact .btn-tg{color:#fff}
+.c-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px}
+.c-grid dl{margin:0 0 28px;display:grid;grid-template-columns:auto 1fr;gap:12px 24px}
+.c-grid dt{color:#4C5F66;font-size:14px;padding-top:2px}
+.c-grid dd{margin:0;font-size:17px}
+.c-btns{display:flex;flex-wrap:wrap;gap:10px}
+.contact .btn-p{background:var(--deep);color:var(--pearl)}
+.map{position:relative;min-height:330px;border-radius:18px;overflow:hidden;background:#D4DDDF}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .btn{position:absolute;left:16px;bottom:16px}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.c-grid dl{grid-template-columns:1fr;gap:2px}.c-grid dd{margin-bottom:10px}}
+
+footer.foot{background:var(--deep);color:var(--mist);font-size:14px;padding:26px 0}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="demo" role="note" data-en="VIKS AI AGENCY demo project — all data is fictional">Демо-проект VIKS AI AGENCY — данные вымышлены</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Parıltı — на начало страницы" data-en-aria-label="Parıltı — back to top"><i aria-hidden="true"></i>Parıltı</a>
+    <nav aria-label="Разделы" data-en-aria-label="Sections">
+      <a href="#services" data-en="Services">Услуги</a>
+      <a href="#result" data-en="Results">Результат</a>
+      <a href="#reviews" data-en="Reviews">Отзывы</a>
+      <a href="#contacts" data-en="Contacts">Контакты</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык сайта" data-en-aria-label="Site language">
+      <button type="button" data-lang="ru" aria-pressed="true" lang="ru" title="Русский" data-en-title="Russian">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English" data-en-title="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1" style="padding-bottom:0">
+  <div class="wrap">
+    <h1 id="h1" data-en="Paint that looks deeper than new">Лак, который глубже нового</h1>
+    <p class="lead" data-en="Detailing studio in Baku: machine polishing, ceramic coating, paint protection film and interior cleaning. One car per bay, as long as the job takes.">Детейлинг-студия в Баку: полировка, керамика, защитная плёнка и химчистка салона. Один автомобиль в боксе — столько времени, сколько нужно работе.</p>
+    <div class="acts">
+      <a class="btn btn-p" href="#contacts" data-en="Book an inspection">Записаться на осмотр</a>
+      <a class="btn btn-g" href="#services" data-en="See prices">Смотреть цены</a>
+    </div>
+  </div>
+  <div class="stage">
+    <svg viewBox="0 0 1240 360" role="img" aria-label="Иллюстрация: глянцевый автомобиль в профиль" data-en-aria-label="Illustration: glossy car in side profile">
+      <defs>
+        <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3B7F92"/><stop offset=".38" stop-color="#1A4C5B"/><stop offset=".62" stop-color="#0D2D37"/><stop offset="1" stop-color="#06171D"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E5560"/><stop offset="1" stop-color="#0B222A"/></linearGradient>
+        <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="rim" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C9D3D6"/><stop offset=".7" stop-color="#5E7279"/><stop offset="1" stop-color="#1D2D33"/></radialGradient>
+        <clipPath id="body"><path d="M150 252c-8-34 6-58 52-70l150-26c56-44 120-74 238-76 112-2 196 26 270 76l150 22c56 10 82 32 80 74l-6 22H156z"/></clipPath>
+      </defs>
+      <ellipse cx="620" cy="300" rx="520" ry="22" fill="#041015" opacity=".7"/>
+      <path d="M150 252c-8-34 6-58 52-70l150-26c56-44 120-74 238-76 112-2 196 26 270 76l150 22c56 10 82 32 80 74l-6 22H156z" fill="url(#paint)"/>
+      <path d="M386 156c48-36 110-60 204-62 92-2 160 20 222 60z" fill="url(#glass)"/>
+      <path d="M594 96v60" stroke="#0A2028" stroke-width="8"/>
+      <path d="M210 190c140-18 520-26 830-6" stroke="#8EE0EE" stroke-opacity=".5" stroke-width="2" fill="none"/>
+      <path d="M180 236h890" stroke="#04131A" stroke-opacity=".6" stroke-width="2"/>
+      <g clip-path="url(#body)"><rect class="sweep" x="0" y="40" width="260" height="280" fill="url(#shine)" transform="translate(-520 0)" style="transform-box:fill-box"/></g>
+      <g><circle cx="330" cy="268" r="58" fill="#06171D"/><circle cx="330" cy="268" r="40" fill="url(#rim)"/><circle cx="330" cy="268" r="10" fill="#0A2028"/>
+        <circle cx="930" cy="268" r="58" fill="#06171D"/><circle cx="930" cy="268" r="40" fill="url(#rim)"/><circle cx="930" cy="268" r="10" fill="#0A2028"/></g>
+      <path d="M1124 222h28" stroke="#F2EFE9" stroke-width="6" stroke-linecap="round"/>
+      <path d="M160 228h22" stroke="#E25C5C" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="floor" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="svc-h" data-en="Services and prices">Услуги и цены</h2>
+      <p data-en="Prices are an example for a mid-size sedan. The final quote depends on the car's size and paint condition; we name it after an inspection.">Цены — пример для седана среднего класса. Итог зависит от размера машины и состояния лака, называем его после осмотра.</p>
+    </div>
+    <div class="svc">
+      <div class="layers">
+        <svg viewBox="0 0 320 300" role="img" aria-label="Схема слоёв покрытия: металл, грунт, цвет, лак, керамика" data-en-aria-label="Diagram of paint layers: metal, primer, base colour, clear coat, ceramic">
+          <g font-family="Inter,Segoe UI,Arial" font-size="13">
+            <path d="M20 250l140 40 140-40-140-40z" fill="#5E7279"/><text x="168" y="266" fill="#0A2028" data-en="metal">металл</text>
+            <path d="M20 214l140 40 140-40-140-40z" fill="#8A9A9F"/><text x="168" y="230" fill="#0A2028" data-en="primer">грунт</text>
+            <path d="M20 178l140 40 140-40-140-40z" fill="#1A4C5B"/><text x="168" y="194" fill="#F2EFE9" data-en="colour">цвет</text>
+            <path d="M20 142l140 40 140-40-140-40z" fill="#3B7F92" fill-opacity=".85"/><text x="168" y="158" fill="#F2EFE9" data-en="clear coat">лак</text>
+            <path d="M20 98l140 40 140-40-140-40z" fill="#8EE0EE" fill-opacity=".9"/><text x="168" y="114" fill="#0A2028" data-en="ceramic">керамика</text>
+          </g>
+        </svg>
+        <p data-en="Polishing works on the clear coat; ceramic and film add a protective layer on top of it.">Полировка работает с лаком, керамика и плёнка добавляют защитный слой поверх него.</p>
+      </div>
+      <div>
+        <div class="rows">
+          <div class="row"><h3 data-en="Detailing wash">Детейлинг-мойка</h3><p data-en="Two-bucket method, iron and tar removal, wheel arches and rims.">Двухфазная мойка, удаление металлических вкраплений и битума, арки и диски.</p><div class="pr num">60 AZN<small data-en="from, 2 hours">от, 2 часа</small></div></div>
+          <div class="row"><h3 data-en="Two-step machine polish">Полировка в два этапа</h3><p data-en="Removes swirl marks and light scratches, brings depth back to the paint.">Убирает «паутинку» и мелкие царапины, возвращает лаку глубину.</p><div class="pr num">380 AZN<small data-en="from, 1–2 days">от, 1–2 дня</small></div></div>
+          <div class="row"><h3 data-en="Ceramic coating">Керамическое покрытие</h3><p data-en="Hard protective layer over the clear coat; water and dirt slide off. Polishing included.">Твёрдый защитный слой поверх лака: вода и грязь скатываются. Полировка включена.</p><div class="pr num">750 AZN<small data-en="from, 2–3 days">от, 2–3 дня</small></div></div>
+          <div class="row"><h3 data-en="Paint protection film, front end">Защитная плёнка на «перед»</h3><p data-en="Bumper, bonnet, wings and mirrors: protection from stone chips on the highway.">Бампер, капот, крылья и зеркала: защита от сколов на трассе.</p><div class="pr num">1 100 AZN<small data-en="from, 2 days">от, 2 дня</small></div></div>
+          <div class="row"><h3 data-en="Interior deep cleaning">Химчистка салона</h3><p data-en="Seats, ceiling, carpets and plastics; leather cleaned and conditioned.">Сиденья, потолок, ковры и пластик; кожа — очистка и пропитка.</p><div class="pr num">180 AZN<small data-en="from, 1 day">от, 1 день</small></div></div>
+        </div>
+        <p class="note" data-en="All prices on this page are an example for a demo website.">Все цены на странице — пример для демо-сайта.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ba-sec" id="result" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="ba-h" data-en="Before and after polishing">До и после полировки</h2>
+      <p data-en="Drag the slider: on the left, paint with swirl marks; on the right, the same panel after correction. An illustration, not a photo.">Потяните ползунок: слева лак с «паутинкой», справа тот же капот после коррекции. Это иллюстрация, а не фото.</p>
+    </div>
+    <div class="ba" id="ba" style="--x:50%">
+      <svg class="before" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="800" height="400" fill="#2A4148"/>
+        <g fill="none" stroke="#9FB1B6" stroke-opacity=".32" stroke-width="1.2">
+          <circle cx="260" cy="170" r="40"/><circle cx="260" cy="170" r="72"/><circle cx="260" cy="170" r="104"/><circle cx="260" cy="170" r="140"/><circle cx="260" cy="170" r="180"/><circle cx="260" cy="170" r="230"/>
+          <circle cx="560" cy="250" r="60"/><circle cx="560" cy="250" r="110"/><circle cx="560" cy="250" r="160"/><circle cx="560" cy="250" r="210"/>
+        </g>
+        <g stroke="#C6D2D5" stroke-opacity=".35" stroke-width="1.5"><path d="M90 300l120-40M420 90l90 30M600 120l80-50M150 80l60 40"/></g>
+        <ellipse cx="420" cy="140" rx="180" ry="26" fill="#C6D2D5" opacity=".12"/>
+      </svg>
+      <svg class="after" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C7184"/><stop offset=".5" stop-color="#103743"/><stop offset="1" stop-color="#071C23"/></linearGradient>
+        <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <rect width="800" height="400" fill="url(#deep)"/>
+        <rect x="80" y="118" width="640" height="10" rx="5" fill="url(#refl)"/>
+        <rect x="200" y="146" width="400" height="4" rx="2" fill="url(#refl)" opacity=".6"/>
+        <g fill="#F2EFE9" opacity=".22"><rect x="100" y="250" width="70" height="120"/><rect x="190" y="210" width="60" height="160"/><rect x="270" y="270" width="90" height="100"/><rect x="560" y="230" width="60" height="140"/><rect x="640" y="190" width="70" height="180"/></g>
+      </svg>
+      <span class="ba-tag l" data-en="Before">До</span>
+      <span class="ba-tag r" data-en="After">После</span>
+      <div class="handle" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Сравнить до и после полировки" data-en-aria-label="Compare before and after polishing">
+    </div>
+    <div class="ba-cap"><span data-en="Typical job: a 2016 sedan, swirl marks after automatic car washes.">Типичная задача: седан 2016 года, «паутинка» после автомоек.</span><span data-en="Two-step polish, 1.5 days.">Полировка в два этапа, 1,5 дня.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="intro"><h2 id="why-h" data-en="How we work">Как мы работаем</h2></div>
+    <div class="why">
+      <div><b class="num" aria-hidden="true">1</b><h3 data-en="Paint gauge first">Сначала толщиномер</h3><p data-en="We measure the clear coat on every panel and only then choose how much to polish.">Замеряем лак на каждой детали и только потом решаем, сколько можно снимать.</p></div>
+      <div><b class="num" aria-hidden="true">2</b><h3 data-en="Quote in writing">Смета письменно</h3><p data-en="You get the price and timing in a messenger before we start work.">Цену и срок присылаем в мессенджер до начала работ.</p></div>
+      <div><b class="num" aria-hidden="true">3</b><h3 data-en="Closed, lit bay">Закрытый бокс со светом</h3><p data-en="One car at a time under inspection lights that show every defect.">Одна машина за раз под инспекционным светом, который показывает каждый дефект.</p></div>
+      <div><b class="num" aria-hidden="true">4</b><h3 data-en="Handover in daylight">Сдача при дневном свете</h3><p data-en="We walk around the car with you and explain how to wash it afterwards.">Обходим машину вместе с вами и объясняем, как её мыть после покрытия.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" aria-labelledby="rev-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="intro"><h2 id="rev-h" data-en="Reviews">Отзывы</h2><p data-en="Example reviews for the demo page. Names and texts are fictional.">Примеры отзывов для демо-страницы. Имена и тексты вымышлены.</p></div>
+    <div class="revs">
+      <article class="rev"><span class="tag" data-en="Example review">Пример отзыва</span><q data-en="They showed me the paint thickness on each panel before quoting. The bonnet now looks like a mirror.">Перед сметой показали толщину лака на каждой детали. Капот теперь как зеркало.</q><div class="who" data-en="Rashad, crossover">Рашад, кроссовер</div></article>
+      <article class="rev"><span class="tag" data-en="Example review">Пример отзыва</span><q data-en="Before a trip to Guba we had film put on the bonnet and bumper. After the mountain road, not a single chip on the bonnet.">Перед поездкой в Губу поставили плёнку на капот и бампер. После горной дороги — ни одного скола на капоте.</q><div class="who" data-en="Leyla, hatchback">Лейла, хэтчбек</div></article>
+      <article class="rev"><span class="tag" data-en="Example review">Пример отзыва</span><q data-en="Interior cleaning after two kids and a dog. Picked up the car the next evening, as promised.">Химчистка салона после двух детей и собаки. Забрал машину на следующий вечер, как и договаривались.</q><div class="who" data-en="Elvin, minivan">Эльвин, минивэн</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacts" aria-labelledby="c-h">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="c-h" data-en="Book a visit">Запись в студию</h2>
+      <dl>
+        <dt data-en="Address">Адрес</dt><dd data-en="Baku, Example St. 1 (placeholder address)">Баку, ул. Примерная, 1 (условный адрес)</dd>
+        <dt data-en="Hours">Часы</dt><dd data-en="Mon–Sat 10:00–20:00, by appointment">Пн–Сб 10:00–20:00, по записи</dd>
+        <dt data-en="Phone">Телефон</dt><dd class="num" data-en="+994 50 000 00 00 (fictional)">+994 50 000 00 00 (фиктивный)</dd>
+      </dl>
+      <div class="c-btns">
+        <a class="btn btn-wa" href="#" aria-label="Написать в WhatsApp (демо-ссылка)" data-en-aria-label="Message on WhatsApp (demo link)">WhatsApp</a>
+        <a class="btn btn-tg" href="#" aria-label="Написать в Telegram (демо-ссылка)" data-en-aria-label="Message on Telegram (demo link)">Telegram</a>
+        <a class="btn btn-p" href="#" aria-label="Позвонить: +994 50 000 00 00" data-en-aria-label="Call: +994 50 000 00 00" data-en="Call">Позвонить</a>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="Схема проезда (условная карта)" data-en-aria-label="Location map (placeholder)">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="360" fill="#D4DDDF"/>
+        <path d="M0 300c120-30 240-20 360 10s180 20 240 0v60H0z" fill="#A9CBD3"/>
+        <g fill="#C2CDD0"><rect x="40" y="30" width="130" height="100" rx="4"/><rect x="210" y="30" width="150" height="100" rx="4"/><rect x="400" y="30" width="170" height="100" rx="4"/><rect x="40" y="170" width="130" height="90" rx="4"/><rect x="400" y="170" width="170" height="90" rx="4"/></g>
+        <rect x="210" y="170" width="150" height="90" rx="4" fill="#B5D3BD"/>
+        <path d="M0 150h600M190 0v290M380 0v290" stroke="#fff" stroke-width="16"/>
+        <g transform="translate(286 140)"><circle r="16" fill="#0E2A33"/><circle r="6" fill="#8EE0EE"/></g>
+      </svg>
+      <a class="btn btn-p" href="#" data-en="Open in maps" aria-label="Открыть в картах (демо-ссылка)" data-en-aria-label="Open in maps (demo link)">Открыть в картах</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span data-en="Parıltı is a fictional detailing studio. VIKS AI AGENCY demo project — all data is fictional.">Parıltı — вымышленная детейлинг-студия. Демо-проект VIKS AI AGENCY — данные вымышлены.</span>
+    <span data-en="Prices and reviews are examples.">Цены и отзывы — пример.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // before/after slider
+  var ba=document.getElementById("ba"), r=ba.querySelector("input");
+  function setX(){ba.style.setProperty("--x",r.value+"%")}
+  r.addEventListener("input",setX); setX();
+
+  // RU/EN switcher
+  var ATTRS=["aria-label","alt","title","content"];
+  var nodes=document.querySelectorAll("[data-en],[data-en-aria-label],[data-en-alt],[data-en-title],[data-en-content]");
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    if(n.hasAttribute("data-en")&&!n.hasAttribute("data-ru"))n.setAttribute("data-ru",n.textContent);
+    for(var j=0;j<ATTRS.length;j++){var a=ATTRS[j];
+      if(n.hasAttribute("data-en-"+a)&&!n.hasAttribute("data-ru-"+a))n.setAttribute("data-ru-"+a,n.getAttribute(a)||"");}
+  }
+  var btns=document.querySelectorAll(".lang button");
+  function apply(l){
+    document.documentElement.lang=l;
+    for(var i=0;i<nodes.length;i++){var n=nodes[i];
+      if(n.hasAttribute("data-"+l))n.textContent=n.getAttribute("data-"+l);
+      for(var j=0;j<ATTRS.length;j++){var a=ATTRS[j];
+        if(n.hasAttribute("data-"+l+"-"+a))n.setAttribute(a,n.getAttribute("data-"+l+"-"+a));}
+    }
+    for(var k=0;k<btns.length;k++)btns[k].setAttribute("aria-pressed",String(btns[k].getAttribute("data-lang")===l));
+    try{localStorage.setItem("demo-auto2-lang",l)}catch(e){}
+  }
+  for(var k=0;k<btns.length;k++)btns[k].addEventListener("click",function(){apply(this.getAttribute("data-lang"))});
+  var saved=null; try{saved=localStorage.getItem("demo-auto2-lang")}catch(e){}
+  if(saved==="en")apply("en");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title">Ləl — студия волос и макияжа в Баку (демо)</title>
+<meta name="description" data-i18n-attr="content:meta" content="Демо-страница вымышленной студии Ləl в Баку: стрижки, окрашивание, укладки, макияж и свадебные образы. Демо-проект VIKS AI AGENCY.">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A1218">
+<style>
+:root{
+  --ivory:#FAF8F5; --sand:#EFE8E2; --ink:#1A1218; --ink2:#2A1F27; --garnet:#8A1F3A;
+  --gold:#C9A46A; --stone:#675D62; --onink:#E9E1DA; --muteink:#B9ADB0;
+  --display:"Sitka Banner","Sitka Display",Didot,"Bodoni 72","Bodoni MT","Noto Serif Display","Noto Serif",Georgia,serif;
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden}
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0}
+
+.demo{background:var(--garnet);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+
+.top{background:var(--ink);color:var(--onink)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:74px}
+.logo{font-family:var(--display);font-size:34px;line-height:1;text-decoration:none;color:var(--gold);margin-right:auto;display:flex;align-items:baseline;gap:12px}
+.logo small{font:400 13px var(--sans);color:var(--muteink);letter-spacing:.02em}
+.nav{display:flex;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--muteink);padding:10px 0}
+.nav a:hover{color:#fff}
+.lang{display:flex;gap:2px}
+.lang button{font:600 14px var(--sans);min-width:44px;min-height:44px;background:transparent;color:var(--muteink);border:1px solid transparent;cursor:pointer}
+.lang button[aria-pressed="true"]{color:var(--ink);background:var(--gold)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font:600 16px var(--sans);text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.out{background:transparent;color:var(--onink);border-color:rgba(233,225,218,.45)}
+.btn.out:hover{border-color:var(--gold);color:var(--gold)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--garnet);border-color:var(--garnet);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* hero: split */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;min-height:min(86vh,760px)}
+.hero-l{background:var(--ink);color:var(--onink);padding:56px max(20px,calc((100vw - 1240px)/2)) 64px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.mark{font-family:var(--display);color:var(--gold);font-size:clamp(150px,22vw,330px);line-height:.8;margin:0 0 28px -.04em;letter-spacing:-.02em}
+.hero h1{font-size:clamp(34px,4.2vw,58px);color:#fff;max-width:19ch;text-wrap:balance}
+.hero .lead{max-width:44ch;color:var(--muteink);margin:22px 0 34px;font-size:clamp(16px,1.5vw,18px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-r{background:var(--sand);display:flex;align-items:center;justify-content:center;padding:40px 28px;position:relative}
+.hero-r svg{width:min(420px,100%);height:auto}
+.hero-r .cap{position:absolute;right:24px;bottom:18px;font-size:13px;color:var(--stone)}
+
+/* sections */
+.sec{padding:100px 0}
+.head{display:grid;grid-template-columns:1fr 1.3fr;gap:24px 64px;align-items:end;margin-bottom:56px}
+.head h2{font-size:clamp(40px,5.6vw,76px)}
+.head p{margin:0;color:var(--stone);max-width:48ch}
+
+/* prices */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 80px}
+.menu h3{font-size:30px;color:var(--garnet);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.menu ul{list-style:none;margin:0 0 40px;padding:0}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:18px 0;border-bottom:1px solid #DCD2CB}
+.menu li b{font-weight:600}
+.menu li em{font-family:var(--display);font-style:normal;font-size:26px;line-height:1;white-space:nowrap;grid-row:span 2;align-self:center}
+.menu li span{color:var(--stone);font-size:15px}
+.note{font-size:14px;color:var(--stone);margin:0}
+
+/* why: dark band */
+.band{background:var(--ink);color:var(--onink)}
+.band .head h2{color:#fff}
+.band .head p{color:var(--muteink)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #4A3C45}
+.why div{padding:36px 36px 8px 0}
+.why div+div{padding-left:36px;border-left:1px solid #4A3C45}
+.why svg{width:26px;height:34px;margin-bottom:20px}
+.why h3{font-size:30px;color:var(--gold);margin-bottom:12px}
+.why p{margin:0;color:var(--muteink)}
+
+/* lookbook */
+.look{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.look figure{margin:0}
+.look figure:nth-child(even){margin-top:56px}
+.look .pic{aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.look figure:nth-child(1) .pic{background:var(--ink)}
+.look figure:nth-child(2) .pic{background:var(--garnet)}
+.look figure:nth-child(3) .pic{background:var(--sand)}
+.look figure:nth-child(4) .pic{background:var(--ink2)}
+.look svg{width:86%;height:auto}
+.look figcaption{padding-top:14px;font-family:var(--display);font-size:24px;line-height:1.2}
+.look figcaption span{display:block;font:400 15px/1.5 var(--sans);color:var(--stone);margin-top:4px}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.rev{margin:0}
+.rev blockquote{margin:0;font-family:var(--display);font-size:24px;line-height:1.35}
+.rev blockquote::before{content:"“";display:block;font-size:84px;line-height:.6;color:var(--garnet);margin-bottom:12px}
+.rev figcaption{margin-top:18px;font-weight:600;font-size:15px}
+.rev figcaption span{display:block;font-weight:400;color:var(--stone);font-size:14px}
+
+/* contacts */
+.contact{background:var(--ink);color:var(--onink)}
+.contact .head h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.cinfo dl{margin:0 0 32px}
+.cinfo dt{font-size:14px;color:var(--muteink);margin-top:18px}
+.cinfo dd{margin:4px 0 0;font-family:var(--display);font-size:26px;color:#fff;line-height:1.25}
+.map{position:relative;border:1px solid #4A3C45}
+.map svg{width:100%;height:auto}
+.map .btn{position:absolute;right:18px;bottom:18px}
+
+footer{background:var(--ink);color:var(--muteink);font-size:14px;border-top:1px solid #4A3C45;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media (prefers-reduced-motion:no-preference){
+  .mark{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}}
+}
+@media (max-width:1000px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-l{padding:44px 20px 52px}
+  .hero-r{padding:36px 20px 48px}
+  .hero-r svg{width:min(320px,80%)}
+  .head{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr}
+  .why div,.why div+div{padding:30px 0 22px;border-left:0;border-bottom:1px solid #4A3C45}
+  .look{grid-template-columns:repeat(2,1fr)}
+  .revs{grid-template-columns:1fr;gap:40px}
+  .cgrid{grid-template-columns:1fr;gap:36px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .top .wrap{gap:12px;min-height:64px}
+  .logo{font-size:30px}.logo small{display:none}
+  .top .btn{display:none}
+  .sec{padding:64px 0}
+  .head{margin-bottom:36px}
+  .ctas .btn{flex:1 1 100%}
+  .menu li em{font-size:22px}
+  .look{gap:12px}
+  .look figure:nth-child(even){margin-top:28px}
+  .look figcaption{font-size:20px}
+  .map .btn{position:static;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note" data-i18n="demo">Демо-проект VIKS AI AGENCY — данные вымышлены</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" data-i18n-attr="aria-label:a_logo" aria-label="Ləl — на главную">Ləl<small data-i18n="logo_sub">волосы и макияж</small></a>
+    <nav class="nav" data-i18n-attr="aria-label:a_nav" aria-label="Разделы">
+      <a href="#prices" data-i18n="n1">Цены</a><a href="#looks" data-i18n="n2">Образы</a><a href="#reviews" data-i18n="n3">Отзывы</a><a href="#contacts" data-i18n="n4">Контакты</a>
+    </nav>
+    <div class="lang" role="group" data-i18n-attr="aria-label:a_lang" aria-label="Язык сайта">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn" href="#contacts" data-i18n="book">Записаться</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-l">
+    <p class="mark" aria-hidden="true">Ləl</p>
+    <h1 id="h1" data-i18n="h1">Причёска и макияж для дня, который запомнится</h1>
+    <p class="lead" data-i18n="lead">Студия в Баку: стрижки, окрашивание и образы для свадеб, праздников и съёмок. Мастер может приехать к вам домой или в отель.</p>
+    <div class="ctas">
+      <a class="btn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 0 1 12 4Z"/></svg><span data-i18n="cta_wa">Записаться в WhatsApp</span></a>
+      <a class="btn out" href="#prices" data-i18n="cta_prices">Смотреть цены</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <svg viewBox="0 0 420 520" role="img" data-i18n-attr="aria-label:a_hero" aria-label="Иллюстрация: гранат и кисть для макияжа">
+      <g transform="translate(300 70) rotate(28)">
+        <rect x="-9" y="0" width="18" height="250" rx="9" fill="#1A1218"/>
+        <rect x="-11" y="-40" width="22" height="44" fill="#C9A46A"/>
+        <path d="M-11 -40C-26 -70 -18 -120 0 -132C18 -120 26 -70 11 -40Z" fill="#675D62"/>
+        <path d="M0 -128C-6 -100 -6 -70 0 -42" stroke="#8C8186" stroke-width="2" fill="none"/>
+      </g>
+      <g transform="translate(220 300)">
+        <path d="M-12 -150L-8 -128H8L12 -150L4 -138L0 -152L-4 -138Z" fill="#8A1F3A"/>
+        <circle r="132" fill="#8A1F3A"/>
+        <path d="M-120 -40A132 132 0 0 1 -40 -126" stroke="#B4475F" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M-92 -20C-60 -80 60 -80 92 -20C110 30 70 96 0 100C-70 96 -110 30 -92 -20Z" fill="#F3E4DE"/>
+        <g fill="#8A1F3A">
+          <ellipse cx="-50" cy="-20" rx="11" ry="14"/><ellipse cx="-22" cy="-36" rx="11" ry="14"/><ellipse cx="8" cy="-40" rx="11" ry="14"/><ellipse cx="38" cy="-30" rx="11" ry="14"/><ellipse cx="62" cy="-8" rx="11" ry="14"/>
+          <ellipse cx="-62" cy="12" rx="11" ry="14"/><ellipse cx="-34" cy="4" rx="11" ry="14"/><ellipse cx="-6" cy="-4" rx="11" ry="14"/><ellipse cx="24" cy="0" rx="11" ry="14"/><ellipse cx="52" cy="22" rx="11" ry="14"/>
+          <ellipse cx="-44" cy="40" rx="11" ry="14"/><ellipse cx="-14" cy="32" rx="11" ry="14"/><ellipse cx="16" cy="34" rx="11" ry="14"/><ellipse cx="42" cy="54" rx="11" ry="14"/>
+          <ellipse cx="-20" cy="66" rx="11" ry="14"/><ellipse cx="10" cy="68" rx="11" ry="14"/>
+        </g>
+        <g fill="#fff" opacity=".55"><circle cx="-54" cy="-26" r="3"/><circle cx="4" cy="-46" r="3"/><circle cx="20" cy="-6" r="3"/><circle cx="-38" cy="-2" r="3"/><circle cx="12" cy="28" r="3"/></g>
+      </g>
+    </svg>
+    <span class="cap" data-i18n="cap">Ləl — «рубин» по-азербайджански</span>
+  </div>
+</section>
+
+<section class="sec" id="prices" aria-labelledby="h-prices">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-prices" data-i18n="h_prices">Услуги и цены</h2>
+      <p data-i18n="prices_p">Точную стоимость окрашивания мастер называет после консультации: она зависит от длины и густоты волос.</p>
+    </div>
+    <div class="menu">
+      <div>
+        <h3 data-i18n="cat1">Волосы</h3>
+        <ul>
+          <li><b data-i18n="s1">Женская стрижка</b><em>45 AZN</em><span data-i18n="s1d">С мытьём и укладкой</span></li>
+          <li><b data-i18n="s2">Укладка</b><em>30 AZN</em><span data-i18n="s2d">Волны, объём или гладкие волосы</span></li>
+          <li><b data-i18n="s3">Окрашивание в один тон</b><em data-i18n="p3">от 120 AZN</em><span data-i18n="s3d">Корни или вся длина</span></li>
+          <li><b data-i18n="s4">Сложное окрашивание</b><em data-i18n="p4">от 250 AZN</em><span data-i18n="s4d">Балаяж, мелирование, тонирование</span></li>
+          <li><b data-i18n="s5">Восстанавливающий уход</b><em>60 AZN</em><span data-i18n="s5d">Для окрашенных и сухих волос</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="cat2">Макияж и образы</h3>
+        <ul>
+          <li><b data-i18n="s6">Дневной макияж</b><em>60 AZN</em><span data-i18n="s6d">Лёгкий и стойкий, около 50 минут</span></li>
+          <li><b data-i18n="s7">Вечерний макияж</b><em>80 AZN</em><span data-i18n="s7d">Для праздников и фотосъёмок</span></li>
+          <li><b data-i18n="s8">Причёска и макияж</b><em>130 AZN</em><span data-i18n="s8d">Полный образ на мероприятие</span></li>
+          <li><b data-i18n="s9">Свадебный образ</b><em data-i18n="p9">от 300 AZN</em><span data-i18n="s9d">С пробным образом заранее</span></li>
+          <li><b data-i18n="s10">Выезд мастера</b><em data-i18n="p10">от 50 AZN</em><span data-i18n="s10d">По Баку, домой или в отель</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" data-i18n="note">Цены — пример для демо-страницы, не предложение.</p>
+  </div>
+</section>
+
+<section class="sec band" id="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-why" data-i18n="h_why">Почему выбирают нас</h2>
+      <p data-i18n="why_p">Мы готовим образ так, чтобы вы забыли о нём на весь день.</p>
+    </div>
+    <div class="why">
+      <div><svg viewBox="0 0 26 34" aria-hidden="true"><ellipse cx="13" cy="17" rx="12" ry="16" fill="#8A1F3A"/><circle cx="9" cy="11" r="3" fill="#fff" opacity=".5"/></svg><h3 data-i18n="w1">Пробный образ</h3><p data-i18n="w1d">Перед свадьбой делаем репетицию: подбираем причёску и макияж, фотографируем результат.</p></div>
+      <div><svg viewBox="0 0 26 34" aria-hidden="true"><ellipse cx="13" cy="17" rx="12" ry="16" fill="#C9A46A"/><circle cx="9" cy="11" r="3" fill="#fff" opacity=".5"/></svg><h3 data-i18n="w2">Держится до утра</h3><p data-i18n="w2d">Стойкая косметика и фиксация, рассчитанные на долгий праздник, жару и танцы.</p></div>
+      <div><svg viewBox="0 0 26 34" aria-hidden="true"><ellipse cx="13" cy="17" rx="12" ry="16" fill="#E9E1DA"/><circle cx="9" cy="11" r="3" fill="#fff" opacity=".5"/></svg><h3 data-i18n="w3">Приедем к вам</h3><p data-i18n="w3d">Мастер с набором приезжает домой или в отель, чтобы вы собирались без спешки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="looks" aria-labelledby="h-looks">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-looks" data-i18n="h_looks">Образы</h2>
+      <p data-i18n="looks_p">Здесь будут фото работ мастеров. На демо — иллюстрации причёсок.</p>
+    </div>
+    <div class="look">
+      <figure>
+        <div class="pic"><svg viewBox="0 0 200 240" role="img" data-i18n-attr="aria-label:a_l1" aria-label="Иллюстрация: голливудская волна">
+          <path d="M70 240V214Q70 198 86 194V176H114V194Q130 198 130 214V240Z" fill="#3A2C35"/>
+          <ellipse cx="100" cy="128" rx="38" ry="50" fill="#3A2C35"/>
+          <path d="M60 140C40 100 60 52 104 50C150 50 160 96 148 130C156 160 150 200 132 222C140 190 136 168 128 150C138 120 128 92 104 86C86 96 72 96 64 112C58 130 64 170 74 196C56 180 50 160 60 140Z" fill="none" stroke="#C9A46A" stroke-width="3"/>
+          <path d="M68 118C84 108 98 112 110 100M130 140C138 158 134 176 140 196M70 150C66 166 70 182 78 196" stroke="#C9A46A" stroke-width="2" fill="none"/>
+        </svg></div>
+        <figcaption data-i18n="l1">Голливудская волна<span>Вечерняя укладка</span></figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><svg viewBox="0 0 200 240" role="img" data-i18n-attr="aria-label:a_l2" aria-label="Иллюстрация: гладкий пучок">
+          <path d="M70 240V214Q70 198 86 194V176H114V194Q130 198 130 214V240Z" fill="#6E1830"/>
+          <ellipse cx="100" cy="132" rx="38" ry="50" fill="#6E1830"/>
+          <path d="M62 128C60 92 78 74 100 74C122 74 140 92 138 128C130 104 118 96 100 96C82 96 70 104 62 128Z" fill="#F3E4DE"/>
+          <circle cx="100" cy="58" r="22" fill="#F3E4DE"/>
+          <path d="M84 52Q100 40 116 54M82 64Q100 74 118 62M100 80Q96 90 84 98" stroke="#8A1F3A" stroke-width="2" fill="none"/>
+        </svg></div>
+        <figcaption data-i18n="l2">Гладкий пучок<span>Для торжества и офиса</span></figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><svg viewBox="0 0 200 240" role="img" data-i18n-attr="aria-label:a_l3" aria-label="Иллюстрация: каре">
+          <path d="M70 240V214Q70 198 86 194V176H114V194Q130 198 130 214V240Z" fill="#D9CCC4"/>
+          <ellipse cx="100" cy="128" rx="38" ry="50" fill="#D9CCC4"/>
+          <path d="M56 168V120C56 82 76 66 100 66C124 66 144 82 144 120V168H128V118C120 104 100 98 84 106C76 112 72 118 72 128V168Z" fill="#1A1218"/>
+          <path d="M100 66C98 84 90 98 72 108" stroke="#675D62" stroke-width="2" fill="none"/>
+        </svg></div>
+        <figcaption data-i18n="l3">Каре<span>Стрижка и окрашивание</span></figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><svg viewBox="0 0 200 240" role="img" data-i18n-attr="aria-label:a_l4" aria-label="Иллюстрация: свадебная коса">
+          <path d="M70 240V214Q70 198 86 194V176H114V194Q130 198 130 214V240Z" fill="#3A2C35"/>
+          <ellipse cx="100" cy="128" rx="38" ry="50" fill="#3A2C35"/>
+          <path d="M62 124C60 88 78 70 100 70C122 70 140 88 138 124C132 102 120 94 100 94C80 94 68 102 62 124Z" fill="none" stroke="#C9A46A" stroke-width="3"/>
+          <g fill="none" stroke="#C9A46A" stroke-width="3"><ellipse cx="146" cy="146" rx="10" ry="14"/><ellipse cx="150" cy="172" rx="10" ry="14"/><ellipse cx="152" cy="198" rx="9" ry="13"/><ellipse cx="152" cy="222" rx="8" ry="12"/></g>
+          <g fill="#F3E4DE"><circle cx="78" cy="82" r="4"/><circle cx="88" cy="76" r="3"/><circle cx="70" cy="92" r="3"/></g>
+        </svg></div>
+        <figcaption data-i18n="l4">Свадебная коса<span>С живыми цветами</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews" aria-labelledby="h-rev" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-rev" data-i18n="h_rev">Отзывы</h2>
+      <p data-i18n="rev_p">Примеры отзывов для демо — не настоящие.</p>
+    </div>
+    <div class="revs">
+      <figure class="rev"><blockquote data-i18n="r1">Свадебная причёска продержалась до конца вечера, хотя мы танцевали до двух ночи.</blockquote><figcaption><b data-i18n="nm1">Нигяр</b><span data-i18n="r_ex1">пример отзыва</span></figcaption></figure>
+      <figure class="rev"><blockquote data-i18n="r2">Мастер приехала в отель за три часа до мероприятия, всё успели спокойно.</blockquote><figcaption>Anna<span data-i18n="r_ex2">пример отзыва</span></figcaption></figure>
+      <figure class="rev"><blockquote data-i18n="r3">Наконец-то каре, которое легко уложить самой. Цвет подобрали с первого раза.</blockquote><figcaption><b data-i18n="nm3">Лейла</b><span data-i18n="r_ex3">пример отзыва</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contacts" aria-labelledby="h-contacts">
+  <div class="wrap">
+    <div class="head"><h2 id="h-contacts" data-i18n="h_contacts">Контакты</h2></div>
+    <div class="cgrid">
+      <div class="cinfo">
+        <dl>
+          <dt data-i18n="c_addr">Адрес</dt><dd data-i18n="addr">Баку, ул. Примерная, 1</dd>
+          <dt data-i18n="c_hours">Часы работы</dt><dd data-i18n="hours">Ежедневно 10:00–20:00, выезд с 7:00</dd>
+          <dt data-i18n="c_phone">Телефон</dt><dd>+994 50 000 00 00</dd>
+        </dl>
+        <div class="ctas">
+          <a class="btn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 0 1 12 4Z"/></svg>WhatsApp</a>
+          <a class="btn out" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.6 2.9 10.8c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.1ZM9.3 13.6l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2Z"/></svg>Telegram</a>
+          <a class="btn out" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span data-i18n="cta_call">Позвонить</span></a>
+        </div>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 640 400" role="img" data-i18n-attr="aria-label:a_map" aria-label="Схема проезда (условная карта)">
+          <rect width="640" height="400" fill="#2A1F27"/>
+          <path d="M0 300C160 270 300 320 460 290S600 260 640 270V400H0Z" fill="#231A21"/>
+          <path d="M0 300C160 270 300 320 460 290S600 260 640 270" stroke="#4A3C45" stroke-width="2" fill="none"/>
+          <path d="M0 90H640M0 200H640M110 0V300M260 0V300M420 0V300M560 0V290" stroke="#3A2E36" stroke-width="14"/>
+          <path d="M260 200H420V90" stroke="#C9A46A" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+          <text x="20" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B9ADB0" data-i18n="map_st">ул. Примерная</text>
+          <text x="30" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#B9ADB0" data-i18n="map_sea">Каспийское море</text>
+          <g transform="translate(420 90)"><circle r="26" fill="none" stroke="#C9A46A" stroke-width="1.5"/><circle r="11" fill="#8A1F3A" stroke="#C9A46A" stroke-width="2"/></g>
+        </svg>
+        <a class="btn" href="#" data-i18n="open_map">Открыть в картах</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot">© Ləl, студия волос и макияжа. Вымышленный бизнес.</span>
+    <span data-i18n="demo2">Демо-проект VIKS AI AGENCY — данные вымышлены</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY='lel-lang';
+  var en={
+    title:'Ləl — hair and make-up studio in Baku (demo)',
+    meta:'Demo page of a fictional studio, Ləl in Baku: haircuts, colouring, styling, make-up and bridal looks. A VIKS AI AGENCY demo project.',
+    demo:'VIKS AI AGENCY demo project — all data is fictional', demo2:'VIKS AI AGENCY demo project — all data is fictional',
+    a_logo:'Ləl — home', logo_sub:'hair and make-up', a_nav:'Sections', a_lang:'Site language',
+    n1:'Prices', n2:'Looks', n3:'Reviews', n4:'Contacts', book:'Book now',
+    h1:'Hair and make-up for a day you will remember',
+    lead:'A studio in Baku: haircuts, colouring and looks for weddings, celebrations and photo shoots. Our stylist can come to your home or hotel.',
+    cta_wa:'Book on WhatsApp', cta_prices:'See prices', cta_call:'Call us',
+    a_hero:'Illustration: pomegranate and make-up brush', cap:'Ləl means “ruby” in Azerbaijani',
+    h_prices:'Services and prices', prices_p:'The stylist gives the exact colouring price after a consultation: it depends on hair length and thickness.',
+    cat1:'Hair', cat2:'Make-up and looks',
+    s1:'Women’s haircut', s1d:'With wash and styling',
+    s2:'Styling', s2d:'Waves, volume or sleek hair',
+    s3:'Single-tone colour', p3:'from 120 AZN', s3d:'Roots or full length',
+    s4:'Advanced colouring', p4:'from 250 AZN', s4d:'Balayage, highlights, toning',
+    s5:'Repair treatment', s5d:'For coloured and dry hair',
+    s6:'Day make-up', s6d:'Light and long-lasting, about 50 minutes',
+    s7:'Evening make-up', s7d:'For celebrations and photo shoots',
+    s8:'Hair and make-up', s8d:'A complete look for an event',
+    s9:'Bridal look', p9:'from 300 AZN', s9d:'Including a trial in advance',
+    s10:'Home or hotel visit', p10:'from 50 AZN', s10d:'Anywhere in Baku',
+    note:'Prices are an example for this demo page, not an offer.',
+    h_why:'Why clients choose us', why_p:'We build a look you can forget about for the whole day.',
+    w1:'Trial look', w1d:'Before the wedding we hold a rehearsal: we choose the hair and make-up and photograph the result.',
+    w2:'Lasts till morning', w2d:'Long-wear cosmetics and hold made for long celebrations, heat and dancing.',
+    w3:'We come to you', w3d:'The stylist brings a full kit to your home or hotel, so you can get ready without rushing.',
+    h_looks:'Looks', looks_p:'Photos of our stylists’ work will go here. The demo shows illustrations of hairstyles.',
+    a_l1:'Illustration: Hollywood waves', a_l2:'Illustration: sleek bun', a_l3:'Illustration: bob', a_l4:'Illustration: bridal braid',
+    l1:'Hollywood waves<span>Evening styling</span>', l2:'Sleek bun<span>For events and the office</span>', l3:'Bob<span>Cut and colour</span>', l4:'Bridal braid<span>With fresh flowers</span>',
+    h_rev:'Reviews', rev_p:'Sample reviews for the demo, not real ones.',
+    r1:'My wedding hairstyle lasted until the end of the evening, even though we danced until 2 am.',
+    r2:'The stylist came to my hotel three hours before the event, and we had plenty of time.',
+    r3:'Finally a bob I can style myself. They got the colour right the first time.',
+    r_ex1:'sample review', r_ex2:'sample review', r_ex3:'sample review',
+    h_contacts:'Contacts', c_addr:'Address', addr:'1 Primernaya St, Baku', c_hours:'Opening hours', hours:'Daily 10:00–20:00, visits from 7:00', c_phone:'Phone',
+    a_map:'Directions (illustrative map)', map_st:'Primernaya St', map_sea:'Caspian Sea', open_map:'Open in maps',
+    nm1:"Nigar", nm3:"Leyla",
+    foot:'© Ləl, hair and make-up studio. A fictional business.'
+  };
+  var ru={};
+  var nodes=document.querySelectorAll('[data-i18n]');
+  var attrNodes=document.querySelectorAll('[data-i18n-attr]');
+  var i,j;
+  for(i=0;i<nodes.length;i++){ru[nodes[i].getAttribute('data-i18n')]=nodes[i].innerHTML;}
+  function pairs(el){return el.getAttribute('data-i18n-attr').split(';').map(function(p){return p.split(':');});}
+  for(i=0;i<attrNodes.length;i++){pairs(attrNodes[i]).forEach(function(p){ru[p[1]]=attrNodes[i].getAttribute(p[0]);});}
+  var btns=document.querySelectorAll('.lang button');
+  function apply(lang){
+    var d=lang==='en'?en:ru;
+    for(i=0;i<nodes.length;i++){var k=nodes[i].getAttribute('data-i18n');if(d[k]!=null)nodes[i].innerHTML=d[k];}
+    for(i=0;i<attrNodes.length;i++){var el=attrNodes[i];pairs(el).forEach(function(p){if(d[p[1]]!=null)el.setAttribute(p[0],d[p[1]]);});}
+    document.documentElement.lang=lang;
+    for(j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j].getAttribute('data-lang')===lang?'true':'false');}
+    try{localStorage.setItem(KEY,lang);}catch(e){}
+  }
+  for(j=0;j<btns.length;j++){btns[j].addEventListener('click',function(){apply(this.getAttribute('data-lang'));});}
+  var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+  if(saved==='en')apply('en');
+})();
+</script>
+</body>
+</html>

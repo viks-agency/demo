@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Zirə — Azerbaijani kitchen, Baku (demo project)">Zirə — азербайджанская кухня, Баку (демо-проект)</title>
+<meta name="description" content="Демо-сайт кафе азербайджанской кухни Zirə в Баку: плов, кутабы, долма, чай. Данные вымышлены." data-en-content="Demo website of Zirə, an Azerbaijani kitchen in Baku: plov, qutab, dolma, tea. All data is fictional.">
+<link rel="icon" href="data:,">
+<!--
+  DEMO-04 / cafe-2 (T-0029) — демо-страница VIKS AI AGENCY.
+  «Zirə» (азерб. «зира») — вымышленное кафе. Адрес, телефон, цены, отзывы — заглушки.
+  Переводы: русский текст в разметке, английский — в data-en (элементы без вложенной разметки);
+  атрибуты — data-en-aria-label / data-en-title / data-en-content. Выбор языка — localStorage.
+  Шрифты только системные (Palatino Linotype / Book Antiqua / Georgia). Орнамент — свой inline SVG.
+-->
+<style>
+:root{
+  --madder:#7A1E2C; --madder2:#5E1521; --saffron:#E3A623; --indigo:#1E2A5A; --ivory:#FAF3E3;
+  --teal:#1F6F6B; --ink:#2A1A1F; --muted:#5B4A4E; --line:#E3D5B8; --wa:#1E6B43;
+  --f:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.75;overflow-wrap:break-word}
+h1,h2,h3{font-weight:700;line-height:1.12;margin:0 0 .45em}
+h2{font-size:clamp(32px,5vw,54px);text-align:center;color:var(--madder)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:var(--madder)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:lining-nums tabular-nums}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.demo{background:var(--saffron);color:var(--ink);text-align:center;font-size:15px;font-weight:700;padding:7px 14px}
+
+header.top{background:var(--madder);color:var(--ivory)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:66px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font-size:28px;font-weight:700;letter-spacing:.02em}
+.top nav{margin-left:auto;display:flex;gap:22px}
+.top nav a{color:#F3E3C7;text-decoration:none;font-size:17px;padding:10px 0}
+.top nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.lang{display:flex;gap:4px}
+.lang button{font:700 15px var(--f);min-width:46px;min-height:44px;border:2px solid rgba(250,243,227,.5);background:transparent;color:var(--ivory);cursor:pointer;border-radius:4px}
+.lang button[aria-pressed="true"]{background:var(--ivory);color:var(--madder);border-color:var(--ivory)}
+@media (max-width:860px){.top nav{display:none}.lang{margin-left:auto}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;font:700 17px var(--f);text-decoration:none;border:2px solid transparent;cursor:pointer;border-radius:4px}
+.btn-s{background:var(--saffron);color:var(--ink)}
+.btn-s:hover{background:#F0B83C}
+.btn-l{border-color:var(--ivory);color:var(--ivory)}
+.btn-l:hover{background:rgba(250,243,227,.12)}
+.btn-m{background:var(--madder);color:var(--ivory)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-tg{background:#1F5F99;color:#fff}
+
+/* ornament band */
+.band{display:block;width:100%;height:34px}
+
+/* hero: carpet field with central medallion */
+.hero{background:var(--indigo);color:var(--ivory);padding:0;position:relative;overflow:hidden}
+.field{position:relative;padding:clamp(36px,6vw,72px) 20px}
+.field .bg{position:absolute;inset:0;width:100%;height:100%}
+.medal{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:clamp(40px,6vw,72px) clamp(22px,5vw,72px);background:var(--madder);clip-path:polygon(12% 0,88% 0,100% 14%,100% 86%,88% 100%,12% 100%,0 86%,0 14%)}
+.medal::before,.medal::after{content:"";position:absolute;clip-path:polygon(12% 0,88% 0,100% 14%,100% 86%,88% 100%,12% 100%,0 86%,0 14%);pointer-events:none}
+.medal::before{inset:10px;background:var(--saffron)}
+.medal::after{inset:13px;background:var(--madder)}
+.medal>*{position:relative;z-index:1}
+.medal .star{display:block;margin:0 auto 14px}
+.medal h1{font-size:clamp(38px,6.6vw,76px);letter-spacing:.005em;margin-bottom:.3em}
+.medal .lead{font-size:clamp(17px,1.9vw,21px);color:#F3E3C7;max-width:30em;margin:0 auto}
+.medal .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+@media (max-width:520px){.medal{clip-path:polygon(8% 0,92% 0,100% 6%,100% 94%,92% 100%,8% 100%,0 94%,0 6%)}.medal::before,.medal::after{clip-path:polygon(8% 0,92% 0,100% 6%,100% 94%,92% 100%,8% 100%,0 94%,0 6%)}}
+
+section{padding:clamp(60px,9vw,110px) 0;scroll-margin-top:12px}
+.sub{text-align:center;color:var(--muted);max-width:34em;margin:0 auto 40px}
+.divider{display:block;margin:0 auto 18px}
+
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 64px}
+.cat h3{text-align:center;color:var(--teal);font-size:24px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.dish b{font-size:19px}
+.dish span{grid-column:1;color:var(--muted);font-size:16px;line-height:1.45}
+.dish i{grid-row:1/span 2;grid-column:2;font-style:normal;font-weight:700;font-size:19px;color:var(--madder);white-space:nowrap;align-self:center}
+.menu-note{text-align:center;color:var(--muted);font-size:16px;margin-top:34px}
+@media (max-width:800px){.menu{grid-template-columns:1fr}}
+
+/* sufra illustration */
+.sufra{background:var(--madder);color:var(--ivory)}
+.sufra h2{color:var(--saffron)}
+.sufra .sub{color:#F3E3C7}
+.sufra svg.table{display:block;width:100%;max-width:900px;height:auto;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin:26px 0 0;padding:0;list-style:none;color:#F3E3C7;font-size:16px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--saffron);color:var(--ink);font-size:14px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;text-align:center}
+.why svg{display:block;margin:0 auto 14px}
+.why p{color:var(--muted);margin:0}
+@media (max-width:800px){.why{grid-template-columns:1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rev{background:#fff;border:1px solid var(--line);padding:26px;position:relative}
+.rev::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.rev .tag{display:block;font-size:14px;color:var(--teal);font-weight:700;margin-bottom:8px}
+.rev p{font-style:italic}
+.rev .who{font-size:16px;color:var(--muted);margin:0}
+@media (max-width:860px){.revs{grid-template-columns:1fr}}
+
+/* contacts */
+.contact{background:var(--indigo);color:var(--ivory)}
+.contact h2{color:var(--saffron);text-align:left}
+.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.c-grid dl{margin:0 0 26px}
+.c-grid dt{color:var(--saffron);font-size:15px;font-weight:700}
+.c-grid dd{margin:0 0 14px;font-size:19px}
+.c-btns{display:flex;flex-wrap:wrap;gap:10px}
+.map{position:relative;min-height:320px;overflow:hidden;background:#EDE3CC;border:6px solid var(--saffron)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .btn{position:absolute;left:14px;bottom:14px}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}}
+
+footer.foot{background:var(--madder2);color:#EAD7B5;font-size:15px;padding:24px 0}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+<!-- shared ornament definitions -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="orn" width="68" height="34" patternUnits="userSpaceOnUse">
+      <rect width="68" height="34" fill="#5E1521"/>
+      <path d="M0 17L17 0l17 17-17 17zM34 17L51 0l17 17-17 17z" fill="#E3A623"/>
+      <path d="M8 17l9-9 9 9-9 9zM42 17l9-9 9 9-9 9z" fill="#1E2A5A"/>
+      <circle cx="17" cy="17" r="3" fill="#FAF3E3"/><circle cx="51" cy="17" r="3" fill="#FAF3E3"/>
+      <path d="M34 0v34" stroke="#FAF3E3" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="field" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M60 18l10 24 24-10-10 24 24 10-24 10 10 24-24-10-10 24-10-24-24 10 10-24-24-10 24-10-10-24 24 10z" fill="none" stroke="#3A4A85" stroke-width="2"/>
+      <circle cx="60" cy="66" r="5" fill="#3A4A85"/>
+      <path d="M0 0l12 12M120 0l-12 12M0 120l12-12M120 120l-12-12" stroke="#3A4A85" stroke-width="2"/>
+    </pattern>
+    <symbol id="buta" viewBox="0 0 40 56">
+      <path d="M22 54C8 54 2 42 4 30 6 16 18 10 24 2c2 8-4 12 2 18 8 8 12 16 10 24-2 6-6 10-14 10z" fill="currentColor"/>
+      <path d="M20 46c-6 0-9-6-8-12s6-9 9-13c1 4-1 6 1 9 4 4 6 8 5 11-1 3-3 5-7 5z" fill="#FAF3E3" opacity=".9"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="demo" role="note" data-en="VIKS AI AGENCY demo project — all data is fictional">Демо-проект VIKS AI AGENCY — данные вымышлены</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Zirə — на начало страницы" data-en-aria-label="Zirə — back to top">
+      <svg width="24" height="34" aria-hidden="true" style="color:#E3A623"><use href="#buta"/></svg>Zirə
+    </a>
+    <nav aria-label="Разделы" data-en-aria-label="Sections">
+      <a href="#menu" data-en="Menu">Меню</a>
+      <a href="#sufra" data-en="Süfrə">Сюфра</a>
+      <a href="#reviews" data-en="Reviews">Отзывы</a>
+      <a href="#contacts" data-en="Contacts">Контакты</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Язык сайта" data-en-aria-label="Site language">
+      <button type="button" data-lang="ru" aria-pressed="true" lang="ru" title="Русский" data-en-title="Russian">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English" data-en-title="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <svg class="band" aria-hidden="true"><rect width="100%" height="34" fill="url(#orn)"/></svg>
+  <div class="field">
+    <svg class="bg" aria-hidden="true"><rect width="100%" height="100%" fill="url(#field)"/></svg>
+    <div class="medal">
+      <svg class="star" width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2l7 17 17-7-7 17 7 7-17 0 7 14-14-7-7 7-7-7-14 7 7-14H3l7-7-7-17 17 7z" fill="#E3A623"/><circle cx="27" cy="29" r="6" fill="#7A1E2C"/></svg>
+      <h1 id="h1" data-en="Plov from the cauldron and qutab from the saj">Плов из казана и кутабы с садж</h1>
+      <p class="lead" data-en="An Azerbaijani kitchen in the centre of Baku: lunches, family dinners and tea with jam. Plov is cooked every day from 12:00 until the cauldron is empty.">Кафе азербайджанской кухни в центре Баку: обеды, семейные ужины и чай с вареньем. Плов готовим каждый день с 12:00, пока не закончится казан.</p>
+      <div class="acts">
+        <a class="btn btn-s" href="#contacts" data-en="Book a table">Забронировать стол</a>
+        <a class="btn btn-l" href="#menu" data-en="See the menu">Смотреть меню</a>
+      </div>
+    </div>
+  </div>
+  <svg class="band" aria-hidden="true"><rect width="100%" height="34" fill="url(#orn)"/></svg>
+</section>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <svg class="divider" width="40" height="56" aria-hidden="true" style="color:#1F6F6B"><use href="#buta"/></svg>
+    <h2 id="menu-h" data-en="Menu">Меню</h2>
+    <p class="sub" data-en="Prices are an example for a demo website. Dishes are named the way they are called in Baku.">Цены — пример для демо-сайта. Блюда названы так, как их называют в Баку.</p>
+    <div class="menu">
+      <div class="cat">
+        <h3 data-en="Starters and soups">Закуски и супы</h3>
+        <div class="dish"><b>Qutab</b><span data-en="Thin flatbread from the saj with greens or meat, 1 pc">Тонкие лепёшки с садж с зеленью или мясом, 1 шт.</span><i class="num">2.5 AZN</i></div>
+        <div class="dish"><b>Yarpaq dolması</b><span data-en="Vine leaves with lamb, served with matsoni">Виноградные листья с бараниной, к ним мацони</span><i class="num">9 AZN</i></div>
+        <div class="dish"><b>Dovğa</b><span data-en="Warm yoghurt soup with rice and herbs">Тёплый суп на кефире с рисом и зеленью</span><i class="num">4 AZN</i></div>
+        <div class="dish"><b>Piti</b><span data-en="Lamb and chickpea soup in a clay pot">Суп из баранины с нутом в глиняном горшочке</span><i class="num">10 AZN</i></div>
+      </div>
+      <div class="cat">
+        <h3 data-en="Plov and kebab">Плов и кебаб</h3>
+        <div class="dish"><b>Şah plov</b><span data-en="Plov baked in lavash with dried fruit, for 2–3">Плов, запечённый в лаваше, с сухофруктами, на 2–3 человек</span><i class="num">32 AZN</i></div>
+        <div class="dish"><b>Çığırtma plov</b><span data-en="Saffron rice with chicken and egg">Рис с шафраном, курица и яйцо</span><i class="num">12 AZN</i></div>
+        <div class="dish"><b>Lülə kabab</b><span data-en="Minced lamb kebab with sumac and onion">Люля из баранины с сумахом и луком</span><i class="num">8 AZN</i></div>
+        <div class="dish"><b>Saj içi</b><span data-en="Meat and vegetables on a saj, for 2">Мясо и овощи на садже, на двоих</span><i class="num">24 AZN</i></div>
+      </div>
+      <div class="cat">
+        <h3 data-en="Sweets">Сладкое</h3>
+        <div class="dish"><b>Paxlava</b><span data-en="Layered with walnuts and saffron, 1 piece">Слоёная с грецким орехом и шафраном, 1 кусок</span><i class="num">3 AZN</i></div>
+        <div class="dish"><b>Şəkərbura</b><span data-en="Crescent pastry with nut filling, 1 pc">Пирожок-полумесяц с ореховой начинкой, 1 шт.</span><i class="num">2 AZN</i></div>
+      </div>
+      <div class="cat">
+        <h3 data-en="Tea">Чай</h3>
+        <div class="dish"><b data-en="Tea set for two">Чайный набор на двоих</b><span data-en="A pot of black tea with thyme, armudu glasses, three kinds of jam">Чайник чёрного чая с чабрецом, стаканы армуду, три вида варенья</span><i class="num">8 AZN</i></div>
+        <div class="dish"><b data-en="Lemon and lump sugar">Лимон и колотый сахар</b><span data-en="For those who drink it the old way">Для тех, кто пьёт по-старому</span><i class="num">1 AZN</i></div>
+      </div>
+    </div>
+    <p class="menu-note" data-en="All prices are an example. The real menu and prices of a café will be its own.">Все цены — пример. Меню и цены реального кафе будут свои.</p>
+  </div>
+</section>
+
+<section class="sufra" id="sufra" aria-labelledby="sufra-h">
+  <div class="wrap">
+    <svg class="divider" width="40" height="56" aria-hidden="true" style="color:#E3A623"><use href="#buta"/></svg>
+    <h2 id="sufra-h" data-en="A family süfrə">Семейная сюфра</h2>
+    <p class="sub" data-en="This is what the table looks like when a family of four orders our set dinner. An illustration instead of a photo.">Так выглядит стол, когда семья из четырёх человек заказывает наш сет-ужин. Иллюстрация вместо фото.</p>
+    <svg class="table" viewBox="0 0 900 420" role="img" aria-label="Иллюстрация: стол сверху — шах-плов, кутабы, долма, зелень и чай в стаканах армуду" data-en-aria-label="Illustration: table from above — şah plov, qutab, dolma, herbs and tea in armudu glasses">
+      <rect x="10" y="10" width="880" height="400" rx="6" fill="#FAF3E3"/>
+      <rect x="10" y="10" width="880" height="400" rx="6" fill="none" stroke="url(#orn)" stroke-width="20"/>
+      <!-- şah plov -->
+      <circle cx="450" cy="210" r="110" fill="#fff" stroke="#E3D5B8" stroke-width="4"/>
+      <circle cx="450" cy="210" r="84" fill="#C47A26"/>
+      <path d="M380 196c18-34 52-50 70-50s52 16 70 50" fill="none" stroke="#E3A623" stroke-width="6" stroke-linecap="round"/>
+      <path d="M396 230c26 16 82 16 108 0" fill="none" stroke="#9A5A1A" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#7A1E2C"><circle cx="430" cy="190" r="5"/><circle cx="470" cy="200" r="5"/><circle cx="448" cy="226" r="5"/></g>
+      <!-- qutab stack -->
+      <circle cx="190" cy="140" r="78" fill="#fff" stroke="#E3D5B8" stroke-width="4"/>
+      <g fill="#E8C27A" stroke="#9A5A1A" stroke-width="2"><path d="M130 150a60 60 0 0 1 120 0z"/><path d="M140 168a52 52 0 0 1 104 0z" fill="#EFCB86"/></g>
+      <g fill="#2E7D4F"><circle cx="170" cy="138" r="4"/><circle cx="200" cy="130" r="4"/><circle cx="222" cy="144" r="4"/></g>
+      <!-- dolma -->
+      <circle cx="200" cy="320" r="70" fill="#fff" stroke="#E3D5B8" stroke-width="4"/>
+      <g fill="#4E7A3A" stroke="#2F5224" stroke-width="2"><ellipse cx="176" cy="306" rx="20" ry="12"/><ellipse cx="216" cy="302" rx="20" ry="12"/><ellipse cx="196" cy="332" rx="20" ry="12"/><ellipse cx="232" cy="330" rx="18" ry="11"/></g>
+      <circle cx="160" cy="342" r="16" fill="#fff" stroke="#E3D5B8" stroke-width="3"/>
+      <!-- herbs -->
+      <g transform="translate(690 120)">
+        <ellipse cx="0" cy="0" rx="86" ry="54" fill="#fff" stroke="#E3D5B8" stroke-width="4"/>
+        <g stroke="#2E7D4F" stroke-width="5" stroke-linecap="round"><path d="M-50 10l40-30M-30 20l40-36M-6 24l40-34M18 22l34-28"/></g>
+        <g fill="#B3283C"><circle cx="-40" cy="-14" r="9"/><circle cx="44" cy="16" r="9"/></g>
+      </g>
+      <!-- armudu glasses -->
+      <g transform="translate(640 300)">
+        <g id="glass"><path d="M-14-34h28c0 10-10 14-10 26s12 14 12 30c0 10-8 14-16 14s-16-4-16-14c0-16 12-18 12-30s-10-16-10-26z" fill="#A9361E" stroke="#5E1521" stroke-width="2"/><ellipse cx="0" cy="40" rx="26" ry="8" fill="#E3A623"/></g>
+        <use href="#glass" x="80"/><use href="#glass" x="160"/>
+      </g>
+      <g font-family="Palatino Linotype,Georgia,serif" font-size="18" font-weight="700" fill="#2A1A1F">
+        <circle cx="450" cy="84" r="14" fill="#E3A623"/><text x="450" y="90" text-anchor="middle">1</text>
+        <circle cx="120" cy="66" r="14" fill="#E3A623"/><text x="120" y="72" text-anchor="middle">2</text>
+        <circle cx="120" cy="270" r="14" fill="#E3A623"/><text x="120" y="276" text-anchor="middle">3</text>
+        <circle cx="790" cy="70" r="14" fill="#E3A623"/><text x="790" y="76" text-anchor="middle">4</text>
+        <circle cx="830" cy="270" r="14" fill="#E3A623"/><text x="830" y="276" text-anchor="middle">5</text>
+      </g>
+    </svg>
+    <ol class="legend">
+      <li><b aria-hidden="true">1</b><span data-en="şah plov">шах-плов</span></li>
+      <li><b aria-hidden="true">2</b><span data-en="qutab with greens">кутабы с зеленью</span></li>
+      <li><b aria-hidden="true">3</b><span data-en="dolma with matsoni">долма с мацони</span></li>
+      <li><b aria-hidden="true">4</b><span data-en="herbs and radish">зелень и редис</span></li>
+      <li><b aria-hidden="true">5</b><span data-en="tea in armudu glasses">чай в армуду</span></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h" data-en="Why guests come back">Почему к нам возвращаются</h2>
+    <p class="sub" data-en="Three things we never cut corners on.">Три вещи, на которых мы не экономим.</p>
+    <div class="why">
+      <div>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 26h40l-4 20H12z" fill="none" stroke="#1F6F6B" stroke-width="3"/><path d="M4 26h48M20 18c0-6 16-6 16 0" fill="none" stroke="#1F6F6B" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3 data-en="Plov in a cauldron">Плов в казане</h3>
+        <p data-en="Cooked over a fire every day, not reheated from yesterday.">Готовим на огне каждый день, не разогреваем вчерашний.</p>
+      </div>
+      <div>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="20" fill="none" stroke="#1F6F6B" stroke-width="3"/><path d="M14 28h28M28 14c-6 8-6 20 0 28M28 14c6 8 6 20 0 28" fill="none" stroke="#1F6F6B" stroke-width="2"/></svg>
+        <h3 data-en="Menu in three languages">Меню на трёх языках</h3>
+        <p data-en="Azerbaijani, Russian and English, with a note on what each dish is.">Азербайджанский, русский и английский, с пояснением, что за блюдо.</p>
+      </div>
+      <div>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="16" width="40" height="26" rx="3" fill="none" stroke="#1F6F6B" stroke-width="3"/><path d="M16 42v6M40 42v6M8 26h40" stroke="#1F6F6B" stroke-width="3"/></svg>
+        <h3 data-en="A table for a big family">Стол на большую семью</h3>
+        <p data-en="A separate room for up to 14 guests; we set the table to your order in advance.">Отдельный зал до 14 гостей, стол накрываем заранее по вашему заказу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" aria-labelledby="rev-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="rev-h" data-en="Guest reviews">Отзывы гостей</h2>
+    <p class="sub" data-en="Example reviews for the demo page. Names and texts are fictional.">Примеры отзывов для демо-страницы. Имена и тексты вымышлены.</p>
+    <div class="revs">
+      <article class="rev"><span class="tag" data-en="Example review">Пример отзыва</span><p data-en="We ordered şah plov for my father's birthday. The waiter cut the lavash crust right at the table.">Заказывали шах-плов на день рождения отца. Корочку из лаваша разрезали прямо за столом.</p><p class="who" data-en="Nigar, Baku">Нигяр, Баку</p></article>
+      <article class="rev"><span class="tag" data-en="Example review">Пример отзыва</span><p data-en="First time in Baku. The English menu explained what dovğa and piti are, so we tried both.">Первый раз в Баку. В английском меню объяснили, что такое довга и пити, — попробовали оба.</p><p class="who" data-en="Daniel, tourist">Дэниел, турист</p></article>
+      <article class="rev"><span class="tag" data-en="Example review">Пример отзыва</span><p data-en="Qutab with greens just like my grandmother's, and the tea comes with three jams.">Кутабы с зеленью как у бабушки, а к чаю приносят три варенья.</p><p class="who" data-en="Samir, Baku">Самир, Баку</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacts" aria-labelledby="c-h">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="c-h" data-en="Book a table">Бронь стола</h2>
+      <dl>
+        <dt data-en="Address">Адрес</dt><dd data-en="Baku, Example St. 1 (placeholder address)">Баку, ул. Примерная, 1 (условный адрес)</dd>
+        <dt data-en="Hours">Часы работы</dt><dd data-en="Daily 11:00–23:00, plov from 12:00">Ежедневно 11:00–23:00, плов с 12:00</dd>
+        <dt data-en="Phone">Телефон</dt><dd class="num" data-en="+994 50 000 00 00 (fictional)">+994 50 000 00 00 (фиктивный)</dd>
+      </dl>
+      <div class="c-btns">
+        <a class="btn btn-wa" href="#" aria-label="Написать в WhatsApp (демо-ссылка)" data-en-aria-label="Message on WhatsApp (demo link)">WhatsApp</a>
+        <a class="btn btn-tg" href="#" aria-label="Написать в Telegram (демо-ссылка)" data-en-aria-label="Message on Telegram (demo link)">Telegram</a>
+        <a class="btn btn-s" href="#" aria-label="Позвонить: +994 50 000 00 00" data-en-aria-label="Call: +994 50 000 00 00" data-en="Call">Позвонить</a>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="Схема проезда (условная карта)" data-en-aria-label="Location map (placeholder)">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="360" fill="#EDE3CC"/>
+        <path d="M0 290c150-26 300-26 600 0v70H0z" fill="#9CC3C7"/>
+        <g fill="#E0D2B2"><rect x="30" y="30" width="140" height="90"/><rect x="210" y="30" width="170" height="90"/><rect x="420" y="30" width="150" height="90"/><rect x="30" y="160" width="140" height="90"/><rect x="420" y="160" width="150" height="90"/></g>
+        <rect x="210" y="160" width="170" height="90" fill="#C9DDB8"/>
+        <path d="M0 140h600M190 0v280M400 0v280" stroke="#FAF3E3" stroke-width="16"/>
+        <g transform="translate(295 132)"><path d="M0 0c-14-18-20-28-20-40a20 20 0 0 1 40 0c0 12-6 22-20 40z" fill="#7A1E2C"/><circle cx="0" cy="-40" r="7" fill="#E3A623"/></g>
+      </svg>
+      <a class="btn btn-m" href="#" data-en="Open in maps" aria-label="Открыть в картах (демо-ссылка)" data-en-aria-label="Open in maps (demo link)">Открыть в картах</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span data-en="Zirə is a fictional café. VIKS AI AGENCY demo project — all data is fictional.">Zirə — вымышленное кафе. Демо-проект VIKS AI AGENCY — данные вымышлены.</span>
+    <span data-en="Prices and reviews are examples.">Цены и отзывы — пример.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ATTRS=["aria-label","alt","title","content"];
+  var nodes=document.querySelectorAll("[data-en],[data-en-aria-label],[data-en-alt],[data-en-title],[data-en-content]");
+  for(var i=0;i<nodes.length;i++){
+    var n=nodes[i];
+    if(n.hasAttribute("data-en")&&!n.hasAttribute("data-ru"))n.setAttribute("data-ru",n.textContent);
+    for(var j=0;j<ATTRS.length;j++){var a=ATTRS[j];
+      if(n.hasAttribute("data-en-"+a)&&!n.hasAttribute("data-ru-"+a))n.setAttribute("data-ru-"+a,n.getAttribute(a)||"");}
+  }
+  var btns=document.querySelectorAll(".lang button");
+  function apply(l){
+    document.documentElement.lang=l;
+    for(var i=0;i<nodes.length;i++){var n=nodes[i];
+      if(n.hasAttribute("data-"+l))n.textContent=n.getAttribute("data-"+l);
+      for(var j=0;j<ATTRS.length;j++){var a=ATTRS[j];
+        if(n.hasAttribute("data-"+l+"-"+a))n.setAttribute(a,n.getAttribute("data-"+l+"-"+a));}
+    }
+    for(var k=0;k<btns.length;k++)btns[k].setAttribute("aria-pressed",String(btns[k].getAttribute("data-lang")===l));
+    try{localStorage.setItem("demo-cafe2-lang",l)}catch(e){}
+  }
+  for(var k=0;k<btns.length;k++)btns[k].addEventListener("click",function(){apply(this.getAttribute("data-lang"))});
+  var saved=null; try{saved=localStorage.getItem("demo-cafe2-lang")}catch(e){}
+  if(saved==="en")apply("en");
+})();
+</script>
+</body>
+</html>

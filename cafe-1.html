@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иртә — кафе завтраков в Казани (демо-проект)</title>
+<meta name="description" content="Демо-сайт кафе завтраков «Иртә» в Казани: меню с ценами, татарский завтрак, адрес и контакты. Данные вымышлены.">
+<link rel="icon" href="data:,">
+<!--
+  DEMO-04 / cafe-1 (T-0029) — демо-страница VIKS AI AGENCY.
+  «Иртә» (тат. «утро») — вымышленное кафе. Адрес, телефон, цены и отзывы — заглушки.
+  Шрифт Nunito — локальная копия из 05_Готовые_Работы/fonts (SIL OFL 1.1); текст — Georgia; пометки — системный рукописный шрифт.
+-->
+<style>
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(Nunito-400-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(Nunito-400-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url(Nunito-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2212,U+2215}
+:root{
+  --yolk:#FFC83D; --yolk2:#FFE29A; --ink:#24305E; --ink2:#3A477A; --milk:#FFFDF6; --mint:#D3EEDD;
+  --berry:#B3124E; --muted:#4B5478; --line:#E7E1CF; --wa:#1E6B43;
+  --head:"Nunito","Trebuchet MS",Arial,sans-serif;
+  --body:Georgia,"Times New Roman",serif;
+  --hand:"Segoe Print","Bradley Hand","Noteworthy","Comic Neue",cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.02;margin:0 0 .4em;letter-spacing:-.02em}
+h2{font-size:clamp(36px,6vw,64px)}
+h3{font-size:24px;font-weight:850}
+p{margin:0 0 1em}
+a{color:var(--berry)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.hand{font-family:var(--hand);font-weight:400}
+
+.demo{background:var(--ink);color:var(--milk);text-align:center;font:700 14px var(--head);padding:7px 14px}
+
+.top-band{background:var(--yolk)}
+.top{display:flex;align-items:center;gap:16px;max-width:1140px;margin:0 auto;padding:14px 20px}
+.logo{font:1000 32px/1 var(--head);color:var(--ink);text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;min-height:44px}
+.top nav{margin-left:auto;display:flex;gap:6px}
+.top nav a{font:800 16px var(--head);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{background:var(--yolk2)}
+@media (max-width:760px){.top nav a:not(.cta){display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;font:900 17px var(--head);text-decoration:none;border:3px solid var(--ink);cursor:pointer}
+.btn-ink{background:var(--ink);color:var(--milk)}
+.btn-ink:hover{background:var(--ink2)}
+.btn-o{background:transparent;color:var(--ink)}
+.btn-o:hover{background:var(--milk)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn-tg{background:#1F5F99;border-color:#1F5F99;color:#fff}
+.top .cta{background:var(--ink);color:var(--milk)}
+.top .cta:hover{background:var(--ink2)}
+
+/* hero: the egg as the morning sun */
+.hero{background:var(--yolk);position:relative;overflow:hidden;border-radius:0 0 48px 48px;padding:0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding-top:24px;padding-bottom:56px;min-height:min(78vh,640px)}
+.hero h1{font-size:clamp(44px,6.6vw,86px);letter-spacing:-.04em}
+.hero .lead{font-size:clamp(18px,1.8vw,21px);max-width:28em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.egg{position:relative}
+.egg{padding:56px 0}
+.egg svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.egg .note{position:absolute;font-size:clamp(15px,1.6vw,19px);line-height:1.25;color:var(--ink);max-width:12em}
+.egg .n1{right:0;top:0;transform:rotate(3deg)}
+.egg .n2{left:0;bottom:0;transform:rotate(-4deg)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}.egg svg{max-width:340px}.egg .n1{right:0}.egg .n2{left:0}}
+@media (prefers-reduced-motion:no-preference){
+  .yolk-wob{animation:wob 4s ease-in-out 1s 2;transform-origin:50% 50%;transform-box:fill-box}
+  @keyframes wob{0%,100%{transform:scale(1)}50%{transform:scale(1.035,.97)}}
+}
+
+section{padding:clamp(60px,9vw,110px) 0;scroll-margin-top:16px}
+.squig{display:block;width:180px;height:14px;margin:-6px 0 26px}
+
+/* menu card */
+.menu-card{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:clamp(22px,4vw,48px);box-shadow:10px 10px 0 var(--yolk)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.menu h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;align-items:baseline;gap:8px;padding:7px 0}
+.menu li .d{flex:1 1 auto;min-width:0}
+.menu li .d small{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.menu li .dots{flex:1 1 20px;border-bottom:2px dotted #B9B4A2;transform:translateY(-6px);min-width:16px}
+.menu li .p{font:900 18px var(--head);white-space:nowrap}
+.menu .set{grid-column:1/-1;background:var(--mint);border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.menu .set h3{margin:0}
+.menu .set p{margin:0;flex:1 1 280px}
+.menu .set .p{font:1000 30px var(--head)}
+.menu-foot{margin-top:22px;font-size:15px;color:var(--muted)}
+@media (max-width:760px){.menu{grid-template-columns:1fr}.menu-card{box-shadow:6px 6px 0 var(--yolk)}}
+
+/* why: three stickers */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sticker{padding:28px 26px;border-radius:24px;position:relative}
+.sticker:nth-child(1){background:var(--yolk2);transform:rotate(-1.2deg)}
+.sticker:nth-child(2){background:var(--mint);transform:rotate(.8deg)}
+.sticker:nth-child(3){background:#F7D9E3;transform:rotate(-.6deg)}
+.sticker svg{display:block;margin-bottom:12px}
+.sticker p{margin:0;font-size:16px}
+@media (max-width:860px){.why{grid-template-columns:1fr}.sticker{transform:none!important}}
+
+/* plates gallery */
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:center}
+.plates figure{margin:0}
+.plates svg{display:block;width:100%;max-width:240px;height:auto;margin:0 auto 10px}
+.plates figcaption{font:900 19px var(--head)}
+.plates figcaption span{display:block;font:400 15px var(--body);color:var(--muted)}
+@media (max-width:860px){.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rev{border-top:3px solid var(--ink);padding-top:18px}
+.rev p{font-size:18px;font-style:italic}
+.rev .who{font:800 15px var(--head)}
+.rev .tag{font-size:15px;color:var(--berry);display:block;margin-bottom:6px}
+@media (max-width:860px){.revs{grid-template-columns:1fr}}
+
+/* contacts */
+.contact{background:var(--ink);color:var(--milk);border-radius:48px 48px 0 0}
+.contact h2{color:var(--yolk)}
+.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.hours{font:900 clamp(26px,3.4vw,38px)/1.15 var(--head);margin:0 0 18px}
+.c-info p{color:#E3E5F0}
+.c-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.contact .btn-call{background:var(--yolk);border-color:var(--yolk);color:var(--ink)}
+.map{position:relative;min-height:320px;border-radius:28px;overflow:hidden;background:#F1ECDD}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .btn{position:absolute;left:16px;bottom:16px;background:var(--milk)}
+@media (max-width:860px){.c-grid{grid-template-columns:1fr}}
+
+footer.foot{background:var(--ink);color:#C9CDE0;font-size:14px;padding:0 0 30px}
+footer.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid rgba(255,253,246,.2);padding-top:22px}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Демо-проект VIKS AI AGENCY — данные вымышлены</div>
+
+<header class="top-band">
+  <div class="top">
+    <a class="logo" href="#top" aria-label="Иртә — на начало страницы">
+      <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M17 2c9 0 15 6 15 13 0 8-7 13-15 13S2 23 2 15C2 8 8 2 17 2z" fill="#FFFDF6" stroke="#24305E" stroke-width="3"/><circle cx="17" cy="15" r="6" fill="#24305E"/></svg>
+      Иртә
+    </a>
+    <nav aria-label="Разделы">
+      <a href="#menu">Меню</a>
+      <a href="#plates">Блюда</a>
+      <a href="#contacts">Как найти</a>
+      <a class="cta" href="#contacts">Забронировать</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Завтраки весь день, даже если вы проснулись в два</h1>
+      <p class="lead">Кафе на 30 мест в Казани: сырники, шакшука, каши и настоящий татарский завтрак с эчпочмаком и чаем на чабреце. Кухня готовит завтраки с 8:00 до 17:00.</p>
+      <div class="acts">
+        <a class="btn btn-ink" href="#contacts">Забронировать столик</a>
+        <a class="btn btn-o" href="#menu">Открыть меню</a>
+      </div>
+    </div>
+    <div class="egg">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Иллюстрация: глазунья на тарелке">
+        <circle cx="200" cy="200" r="186" fill="#FFFDF6" stroke="#24305E" stroke-width="4"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#E7E1CF" stroke-width="3"/>
+        <path d="M118 150c20-52 92-66 132-40 30-14 76 4 82 48 8 54-28 70-30 102-2 40-66 66-110 40-40 18-96-6-96-60 0-34-12-54 22-90z" fill="#fff" stroke="#24305E" stroke-width="3"/>
+        <circle class="yolk-wob" cx="178" cy="184" r="40" fill="#FFB21C" stroke="#24305E" stroke-width="3"/>
+        <circle class="yolk-wob" cx="252" cy="228" r="32" fill="#FFB21C" stroke="#24305E" stroke-width="3"/>
+        <path d="M164 168c6-8 16-10 22-8M242 216c5-6 12-7 17-5" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <g fill="#2E7D4F"><circle cx="140" cy="250" r="5"/><circle cx="156" cy="262" r="4"/><circle cx="292" cy="160" r="4"/><circle cx="300" cy="176" r="5"/></g>
+      </svg>
+      <span class="note n1 hand">глазунья из двух яиц на сливочном масле — 290 ₽</span>
+      <span class="note n2 hand">хлеб печём сами, к яйцам — бесплатно</span>
+    </div>
+  </div>
+</section>
+
+<section id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <h2 id="menu-h">Меню завтраков</h2>
+    <svg class="squig" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 8c14-8 22 8 36 0s22-8 36 0 22 8 36 0 22-8 36 0 22 8 32 0" fill="none" stroke="#B3124E" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="menu-card">
+      <div class="menu">
+        <div>
+          <h3>Яйца</h3>
+          <ul>
+            <li><span class="d">Глазунья с беконом<small>хлеб, сливочное масло</small></span><span class="dots"></span><span class="p">340 ₽</span></li>
+            <li><span class="d">Омлет с сыром и зеленью</span><span class="dots"></span><span class="p">350 ₽</span></li>
+            <li><span class="d">Шакшука<small>томаты, перец, лепёшка</small></span><span class="dots"></span><span class="p">420 ₽</span></li>
+            <li><span class="d">Яйцо бенедикт с лососем</span><span class="dots"></span><span class="p">520 ₽</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Сладкое и каши</h3>
+          <ul>
+            <li><span class="d">Сырники со сметаной и вареньем</span><span class="dots"></span><span class="p">390 ₽</span></li>
+            <li><span class="d">Овсяная каша с ягодами</span><span class="dots"></span><span class="p">260 ₽</span></li>
+            <li><span class="d">Пшённая каша с тыквой</span><span class="dots"></span><span class="p">270 ₽</span></li>
+            <li><span class="d">Блинчики с творогом</span><span class="dots"></span><span class="p">330 ₽</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Из татарской кухни</h3>
+          <ul>
+            <li><span class="d">Эчпочмак с говядиной и картофелем</span><span class="dots"></span><span class="p">140 ₽</span></li>
+            <li><span class="d">Губадия, кусок<small>рис, корт, изюм</small></span><span class="dots"></span><span class="p">190 ₽</span></li>
+            <li><span class="d">Чак-чак с мёдом</span><span class="dots"></span><span class="p">150 ₽</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Кофе и чай</h3>
+          <ul>
+            <li><span class="d">Капучино</span><span class="dots"></span><span class="p">220 ₽</span></li>
+            <li><span class="d">Раф с липовым мёдом</span><span class="dots"></span><span class="p">280 ₽</span></li>
+            <li><span class="d">Чай с чабрецом, чайник</span><span class="dots"></span><span class="p">290 ₽</span></li>
+          </ul>
+        </div>
+        <div class="set">
+          <h3>Татарский завтрак</h3>
+          <p>Эчпочмак, кусок губадии, чак-чак и чайник чая с чабрецом. На одного, но можно поделиться.</p>
+          <span class="p">590 ₽</span>
+        </div>
+      </div>
+      <p class="menu-foot">Цены — пример для демо-сайта. Состав блюд и цены у реального кафе будут свои.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="why-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="why-h">Почему к нам приходят по утрам</h2>
+    <svg class="squig" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 8c14-8 22 8 36 0s22-8 36 0 22 8 36 0 22-8 36 0 22 8 32 0" fill="none" stroke="#B3124E" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="why">
+      <div class="sticker">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#24305E" stroke-width="3"/><path d="M24 13v12h9" fill="none" stroke="#24305E" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Завтрак до пяти вечера</h3>
+        <p>Не нужно успевать к одиннадцати: сырники и омлет готовим до 17:00 в любой день.</p>
+      </div>
+      <div class="sticker">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c0-10 7-18 16-18s16 8 16 18z" fill="none" stroke="#24305E" stroke-width="3"/><path d="M4 34h40" stroke="#24305E" stroke-width="3" stroke-linecap="round"/><path d="M24 6v6" stroke="#24305E" stroke-width="3"/></svg>
+        <h3>Выпечка из своей печи</h3>
+        <p>Эчпочмаки и губадию печём утром небольшими партиями, поэтому к обеду их может не остаться.</p>
+      </div>
+      <div class="sticker">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h24v12a12 12 0 0 1-24 0z" fill="none" stroke="#24305E" stroke-width="3"/><path d="M34 22h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#24305E" stroke-width="3"/><path d="M18 6c-2 3 2 5 0 8M26 6c-2 3 2 5 0 8" stroke="#24305E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <h3>Кофе с собой за 3 минуты</h3>
+        <p>Заказ можно оставить в Telegram по дороге: стакан будет ждать на стойке у входа.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plates" aria-labelledby="plates-h" style="background:var(--yolk2);border-radius:48px">
+  <div class="wrap">
+    <h2 id="plates-h">Что чаще всего заказывают</h2>
+    <svg class="squig" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 8c14-8 22 8 36 0s22-8 36 0 22 8 36 0 22-8 36 0 22 8 32 0" fill="none" stroke="#B3124E" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="plates">
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Иллюстрация: сырники со сметаной, вид сверху">
+          <circle cx="100" cy="100" r="92" fill="#FFFDF6" stroke="#24305E" stroke-width="3"/>
+          <g fill="#E9A44C" stroke="#24305E" stroke-width="3"><circle cx="76" cy="84" r="26"/><circle cx="124" cy="80" r="26"/><circle cx="98" cy="126" r="26"/></g>
+          <g fill="#F6C47D"><circle cx="76" cy="84" r="16"/><circle cx="124" cy="80" r="16"/><circle cx="98" cy="126" r="16"/></g>
+          <path d="M140 130c10-6 20 2 16 12-6 10-22 6-22-2z" fill="#fff" stroke="#24305E" stroke-width="3"/>
+          <circle cx="58" cy="136" r="9" fill="#B3124E" stroke="#24305E" stroke-width="2"/>
+        </svg>
+        <figcaption>Сырники<span>со сметаной и вареньем</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Иллюстрация: шакшука в сковороде, вид сверху">
+          <circle cx="100" cy="100" r="80" fill="#2F3A66" stroke="#24305E" stroke-width="3"/>
+          <rect x="172" y="92" width="26" height="16" rx="6" fill="#2F3A66"/>
+          <circle cx="100" cy="100" r="66" fill="#D2452E"/>
+          <g fill="#fff" stroke="#24305E" stroke-width="2"><circle cx="78" cy="86" r="18"/><circle cx="122" cy="94" r="18"/><circle cx="96" cy="128" r="16"/></g>
+          <g fill="#FFB21C"><circle cx="78" cy="86" r="8"/><circle cx="122" cy="94" r="8"/><circle cx="96" cy="128" r="7"/></g>
+          <g fill="#2E7D4F"><circle cx="60" cy="116" r="4"/><circle cx="134" cy="126" r="4"/><circle cx="112" cy="64" r="4"/></g>
+        </svg>
+        <figcaption>Шакшука<span>в чугунной сковороде</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Иллюстрация: эчпочмак на тарелке">
+          <circle cx="100" cy="100" r="92" fill="#FFFDF6" stroke="#24305E" stroke-width="3"/>
+          <path d="M100 42l56 96H44z" fill="#E9A44C" stroke="#24305E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M100 42v54M44 138l56-42 56 42" fill="none" stroke="#24305E" stroke-width="2.5"/>
+          <circle cx="100" cy="96" r="7" fill="#7A4A1E"/>
+        </svg>
+        <figcaption>Эчпочмак<span>с бульоном внутри</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 200" role="img" aria-label="Иллюстрация: чашка чая с чабрецом и чак-чак">
+          <circle cx="100" cy="100" r="92" fill="#FFFDF6" stroke="#24305E" stroke-width="3"/>
+          <circle cx="86" cy="96" r="44" fill="#fff" stroke="#24305E" stroke-width="3"/>
+          <circle cx="86" cy="96" r="34" fill="#B8742A"/>
+          <path d="M128 90c16 0 16 14 0 14" fill="none" stroke="#24305E" stroke-width="3"/>
+          <g fill="#2E7D4F"><ellipse cx="78" cy="88" rx="6" ry="3"/><ellipse cx="92" cy="104" rx="6" ry="3"/></g>
+          <g fill="#F0B54A" stroke="#24305E" stroke-width="1.5"><circle cx="140" cy="146" r="7"/><circle cx="152" cy="138" r="7"/><circle cx="128" cy="154" r="7"/><circle cx="146" cy="156" r="7"/></g>
+        </svg>
+        <figcaption>Чай с чабрецом<span>и чак-чак к нему</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="rev-h">
+  <div class="wrap">
+    <h2 id="rev-h">Что о нас пишут</h2>
+    <p style="color:var(--muted)">Примеры отзывов для демо-страницы. Имена и тексты вымышлены.</p>
+    <div class="revs">
+      <article class="rev"><span class="tag hand">пример отзыва</span><p>«Пришли в субботу в час дня, и нам спокойно сделали сырники. Ради этого и ходим».</p><div class="who">Диляра</div></article>
+      <article class="rev"><span class="tag hand">пример отзыва</span><p>«Татарский завтрак взяли на двоих, наелись. Чай на чабреце принесли в большом чайнике».</p><div class="who">Артём и Камила</div></article>
+      <article class="rev"><span class="tag hand">пример отзыва</span><p>«Пишу в Telegram из трамвая, через десять минут забираю капучино у входа».</p><div class="who">Ринат</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacts" aria-labelledby="c-h">
+  <div class="wrap c-grid">
+    <div class="c-info">
+      <h2 id="c-h">Приходите завтракать</h2>
+      <p class="hours">Ежедневно 8:00–21:00<br>завтраки до 17:00</p>
+      <p>Казань, ул. Примерная, 1 (условный адрес)<br>Телефон: +7 900 000-00-00 (фиктивный)</p>
+      <p>Столик на компанию больше четырёх человек лучше забронировать заранее.</p>
+      <div class="c-btns">
+        <a class="btn btn-wa" href="#" aria-label="Написать в WhatsApp (демо-ссылка)">WhatsApp</a>
+        <a class="btn btn-tg" href="#" aria-label="Написать в Telegram (демо-ссылка)">Telegram</a>
+        <a class="btn btn-call" href="#" aria-label="Позвонить: +7 900 000-00-00">Позвонить</a>
+      </div>
+    </div>
+    <div class="map" role="img" aria-label="Схема проезда (условная карта)">
+      <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="360" fill="#F1ECDD"/>
+        <path d="M-10 250C120 210 220 290 360 240S560 170 620 200" fill="none" stroke="#9FC9E0" stroke-width="36"/>
+        <path d="M0 110h600M150 0v360M420 0v360" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+        <path d="M0 110h600M150 0v360M420 0v360" stroke="#24305E" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round" opacity=".5"/>
+        <g fill="#E3DCC6"><rect x="180" y="20" width="210" height="64" rx="10"/><rect x="20" y="140" width="104" height="80" rx="10"/><rect x="450" y="20" width="130" height="64" rx="10"/></g>
+        <circle cx="280" cy="170" r="42" fill="#D3EEDD"/>
+        <g transform="translate(284 104)"><circle r="20" fill="#FFC83D" stroke="#24305E" stroke-width="3"/><circle r="8" fill="#24305E"/></g>
+        <text x="300" y="72" font-family="Segoe Print,Bradley Hand,cursive" font-size="18" fill="#24305E">мы тут</text>
+      </svg>
+      <a class="btn btn-o" href="#" aria-label="Открыть в картах (демо-ссылка)">Открыть в картах</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>«Иртә» — вымышленное кафе. Демо-проект VIKS AI AGENCY — данные вымышлены.</span>
+    <span>Цены и отзывы — пример.</span>
+  </div>
+</footer>
+</body>
+</html>
