@@ -7,141 +7,181 @@
 <meta name="description" data-i18n-attr="content:meta" content="Демо-страница вымышленного барбершопа Dalan Barber в Баку: стрижки, борода, бритьё горячим полотенцем. Демо-проект VIKS AI AGENCY.">
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1E4636">
+<meta name="theme-color" content="#0F4C5C">
+<link rel="stylesheet" href="fonts.css">
 <style>
-@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:swap;src:url(Nunito-400-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:swap;src:url(Nunito-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:swap;src:url(Nunito-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF}
-
 :root{
-  --paper:#E4EAE1; --card:#F6F8F3; --green:#1E4636; --green2:#2A5A47; --ink:#1D2924;
-  --mute:#4B5C54; --red:#8E2F24; --brass:#A8823A; --pale:#EEF2EA;
-  --serif:"Palatino Linotype","Book Antiqua",Palatino,"Noto Serif",Georgia,serif;
-  --sans:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --teal:#0F4C5C; --teal-2:#145B6D; --deep:#0B2A33; --saffron:#E8A33D; --saffron-2:#F0B65E;
+  --sand:#F4E9D8; --sand-2:#EADBC3; --terra:#C0573E; --terra-d:#A84A33;
+  --ink:#0B2A33; --ink-soft:#3F5A60; --on-teal:#D5E3E2; --on-deep:#DCD0BD;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Manrope","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--teal) var(--sand)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden}
-svg{display:block;max-width:100%}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden}
+::selection{background:var(--saffron);color:var(--deep)}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--sand)}
+::-webkit-scrollbar-thumb{background:var(--teal);border:3px solid var(--sand);border-radius:8px}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--terra-d);outline-offset:3px}
+.dark :focus-visible,.panel :focus-visible{outline-color:var(--saffron)}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--terra-d)}
 
-.demo{background:var(--ink);color:#F6F8F3;font-size:14px;text-align:center;padding:8px 16px}
+.demo{background:var(--deep);color:var(--sand);font-size:13px;text-align:center;padding:7px 16px}
 
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-size:23px;font-weight:700;color:var(--green);margin-right:auto}
-.logo small{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--mute);line-height:1}
-.logo svg{width:46px;height:46px}
-.nav{display:flex;gap:24px;font-weight:600;font-size:15px}
-.nav a{text-decoration:none;padding:10px 0;color:var(--mute)}
-.nav a:hover{color:var(--green)}
-.lang{display:flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
-.lang button{font:700 14px var(--sans);min-width:46px;min-height:44px;border:0;background:transparent;color:var(--green);cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--green);color:var(--card)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px var(--sans);text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:#74251C;border-color:#74251C}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--saffron);background:var(--saffron);color:var(--deep);font:800 15px/1 var(--sans);letter-spacing:.01em;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--saffron-2);border-color:var(--saffron-2)}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}
-.btn.line:hover{background:rgba(255,255,255,.08)}
+.btn.line:hover{border-color:var(--saffron);color:var(--saffron)}
+.btn.terra{background:var(--terra-d);border-color:var(--terra-d);color:#fff}
+.btn.terra:hover{background:var(--terra);border-color:var(--terra)}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* hero: arch window */
-.hero{padding:16px 0 72px}
-.arch{position:relative;background:var(--green);color:var(--pale);border-radius:min(560px,50vw) min(560px,50vw) 18px 18px / 340px 340px 18px 18px;padding:72px 24px 64px;text-align:center;overflow:hidden}
-.arch::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(238,242,234,.35);border-radius:inherit;pointer-events:none}
-.arch::after{content:"";position:absolute;inset:22px;border:1px solid rgba(238,242,234,.18);border-radius:inherit;pointer-events:none}
-.emblem{width:min(220px,58vw);margin:0 auto 26px}
-.hero h1{font-size:clamp(34px,5.6vw,66px);max-width:16ch;text-wrap:balance;margin:0 auto;color:#F6F8F3;font-style:italic;font-weight:400}
-.hero .lead{max-width:48ch;margin:20px auto 32px;font-size:clamp(17px,1.8vw,20px);color:#DCE5DD}
-.hero .ctas{justify-content:center}
-.hero .btn.line{color:#F6F8F3}
-.hours{margin:28px 0 0;font-size:15px;color:#C9D6CC}
+/* header */
+.top{position:relative;z-index:2}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:80px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 23px/1 var(--serif);color:var(--teal);margin-right:auto}
+.logo small{display:block;font:600 12px/1 var(--sans);color:var(--ink-soft);letter-spacing:.06em;margin-top:5px}
+.logo svg{width:40px;height:44px}
+.nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;padding:12px 0;color:var(--ink-soft);border-bottom:1.5px solid transparent}
+.nav a:hover{color:var(--teal);border-color:var(--terra)}
+.lang{display:flex;border:1.5px solid var(--teal);border-radius:999px;overflow:hidden}
+.lang button{font:800 13px var(--sans);min-width:46px;min-height:44px;border:0;background:transparent;color:var(--teal);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--teal);color:var(--sand)}
+.top .btn{min-height:46px;padding:0 20px;background:var(--teal);border-color:var(--teal);color:var(--sand)}
+.top .btn:hover{background:var(--teal-2)}
+
+/* hero split */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(760px,calc(100svh - 113px))}
+.panel{background:var(--teal);color:var(--sand);display:flex;align-items:center;padding:72px clamp(24px,6vw,96px) 72px max(24px,calc((100vw - 1200px)/2));border-radius:0 0 0 0;position:relative;overflow:hidden}
+.panel::after{content:"";position:absolute;right:-120px;bottom:-160px;width:340px;height:440px;border:1.5px solid rgba(232,163,61,.35);border-radius:170px 170px 0 0;pointer-events:none}
+.panel>div{position:relative;z-index:1;max-width:560px}
+.hero h1{font-size:clamp(44px,5.4vw,80px);line-height:1.02;letter-spacing:-.01em;color:var(--sand)}
+.hero h1 em{color:var(--saffron-2);display:block}
+.hero .lead{max-width:44ch;margin:26px 0 34px;font-size:clamp(17px,1.5vw,19px);color:var(--on-teal)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.panel .btn.line{color:var(--sand)}
+.hours{margin:28px 0 0;font-size:15px;color:var(--on-teal);display:flex;align-items:center;gap:10px}
+.hours svg{width:18px;height:18px;flex:none}
+.shot{display:flex;align-items:flex-end;justify-content:center;padding:48px clamp(24px,4vw,64px) 0;position:relative}
+.arch{position:relative;width:min(100%,460px);aspect-ratio:4/5.4}
+.arch::before{content:"";position:absolute;inset:-16px -16px 0 16px;border:1.5px solid var(--terra);border-bottom:0;border-radius:999px 999px 0 0;transform:translate(12px,-4px)}
+.arch img{position:relative;width:100%;height:100%;object-fit:cover;object-position:46% 30%;border-radius:999px 999px 0 0}
+@media (prefers-reduced-motion:no-preference){
+  .arch img{animation:open 1.3s cubic-bezier(.16,1,.3,1) .15s both}
+  @keyframes open{from{clip-path:inset(100% 0 0 0 round 999px 999px 0 0)}to{clip-path:inset(0 0 0 0 round 999px 999px 0 0)}}
+}
 
 /* sections */
-.sec{padding:80px 0}
-.title{text-align:center;margin-bottom:44px}
-.title h2{font-size:clamp(32px,4.4vw,50px);color:var(--green)}
-.title p{margin:10px auto 0;max-width:52ch;color:var(--mute)}
-.orn{width:180px;height:18px;margin:14px auto 0}
+.sec{padding:clamp(72px,9vw,120px) 0}
+.h2{font-size:clamp(40px,5vw,68px);color:var(--teal)}
+.sub{margin:16px 0 0;max-width:46ch;color:var(--ink-soft)}
+.orn{width:132px;height:20px;margin-top:18px}
 
-/* price card */
-.card{background:var(--card);border:1.5px solid var(--green);outline:1px solid var(--green);outline-offset:-8px;padding:44px clamp(20px,5vw,56px);}
-.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;list-style:none;margin:0;padding:0}
-.plist li{padding:14px 0;border-bottom:1px dashed #B7C3B9}
-.row{display:flex;align-items:baseline;gap:10px}
-.row h3{font-size:20px;font-weight:700}
-.row .dots{flex:1;border-bottom:2px dotted #8FA295;transform:translateY(-5px);min-width:20px}
-.row b{font-family:var(--serif);font-size:20px;color:var(--red);white-space:nowrap}
-.plist p{margin:2px 0 0;font-size:15px;color:var(--mute)}
-.note{text-align:center;margin:26px 0 0;font-size:14px;color:var(--mute)}
+/* prices */
+.prices-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:44px}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--teal)}
+.plist li{padding:20px 0;border-bottom:1px solid rgba(15,76,92,.2)}
+.row{display:flex;align-items:baseline;gap:12px}
+.row h3{font:700 19px/1.3 var(--sans);color:var(--ink)}
+.row .dots{flex:1;border-bottom:2px dotted rgba(15,76,92,.45);transform:translateY(-6px);min-width:24px}
+.row b{font:700 24px/1 var(--serif);color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+.plist p{margin:4px 0 0;font-size:15px;color:var(--ink-soft)}
+.note{margin:24px 0 0;font-size:14px;color:var(--ink-soft)}
 
 /* why */
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;text-align:center}
-.why svg{width:92px;height:92px;margin:0 auto 18px}
-.why h3{font-size:23px;color:var(--green);margin-bottom:8px}
-.why p{margin:0 auto;color:var(--mute);max-width:32ch}
+.dark{background:var(--deep);color:var(--sand)}
+.dark .h2{color:var(--sand)}
+.dark .h2 em{color:var(--saffron)}
+.why{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px 96px;align-items:center}
+.why ul{list-style:none;margin:40px 0 0;padding:0}
+.why li{display:grid;grid-template-columns:56px 1fr;gap:0 22px;padding:26px 0;border-top:1px solid rgba(232,163,61,.3)}
+.why li:last-child{border-bottom:1px solid rgba(232,163,61,.3)}
+.why li svg{width:56px;height:64px;grid-row:span 2}
+.why h3{font-size:26px;color:var(--sand)}
+.why li p{margin:6px 0 0;color:var(--on-deep);max-width:48ch}
+.why .arch{width:100%;max-width:440px;margin-inline:auto;aspect-ratio:4/5}
+.why .arch::before{border-color:var(--saffron);border-bottom:1.5px solid var(--saffron);border-radius:999px 999px 4px 4px;inset:-14px;transform:none}
+.why .arch img{object-position:40% 50%;border-radius:999px 999px 4px 4px;animation:none}
 
-/* works: arched frames */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.gal figure{margin:0;text-align:center}
-.frame{background:var(--card);border:1.5px solid var(--green);border-radius:999px 999px 6px 6px;padding:26px 18px 18px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
-.frame svg{width:82%;height:auto}
-.gal figcaption{margin-top:14px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--green);line-height:1.25}
-.gal figcaption span{display:block;font:400 15px/1.5 var(--sans);color:var(--mute);margin-top:4px}
+/* works */
+.works{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end}
+.works figure{margin:0}
+.works .a1{aspect-ratio:3/4.2}
+.works .a2{aspect-ratio:3/3.6;margin-bottom:56px}
+.works figure img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 6px 6px}
+.works .a1 img{object-position:40% 40%}
+.works .a2 img{object-position:62% 45%}
+.works figure>div{height:100%}
+.works figcaption{margin-top:14px;font:700 20px/1.25 var(--serif);color:var(--teal)}
+.works figcaption span{display:block;font:400 15px/1.5 var(--sans);color:var(--ink-soft);margin-top:2px}
+.crafts .sub{margin:0 0 24px}
+.crafts ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--teal)}
+.crafts li{padding:14px 0;border-bottom:1px solid rgba(15,76,92,.2);font:italic 700 21px/1.3 var(--serif);color:var(--ink)}
+.crafts li span{display:block;font:400 15px/1.5 var(--sans);color:var(--ink-soft)}
 
 /* reviews */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.rev{margin:0;background:var(--card);border-top:4px solid var(--brass);padding:28px 26px}
-.rev blockquote{margin:0;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5}
-.rev figcaption{margin-top:16px;font-weight:700;font-size:15px}
-.rev figcaption span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.revsec{background:var(--saffron);color:var(--deep)}
+.revsec .h2{color:var(--deep)}
+.revsec .sub{color:#3A3320}
+.revs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 72px;margin-top:48px;align-items:start}
+.rev{margin:0}
+.rev blockquote{margin:0;font:italic 700 22px/1.45 var(--serif)}
+.rev.big blockquote{font-size:clamp(28px,3.2vw,42px);line-height:1.32}
+.rev figcaption{margin-top:16px;font-weight:800;font-size:15px}
+.rev figcaption span{display:block;font-weight:400;font-size:14px;color:#3A3320}
+.side{display:grid;gap:32px}
+.side .rev{padding-top:24px;border-top:1.5px solid rgba(11,42,51,.45)}
 
 /* contacts */
-.contact{background:var(--green);color:var(--pale)}
-.contact .title h2{color:#F6F8F3}
-.cgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
-.cinfo dl{margin:0 0 28px}
-.cinfo dt{font-size:14px;color:#BFD0C4;margin-top:16px}
-.cinfo dd{margin:2px 0 0;font-family:var(--serif);font-size:22px;color:#F6F8F3}
-.cinfo .btn.line{color:#F6F8F3}
-.map{position:relative;border-radius:240px 240px 10px 10px / 180px 180px 10px 10px;overflow:hidden;border:1.5px solid rgba(238,242,234,.45)}
+.contact{background:var(--teal);color:var(--sand)}
+.contact .h2{color:var(--sand)}
+.contact .h2 em{color:var(--saffron-2)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.cinfo dl{margin:32px 0 32px}
+.cinfo dt{font-size:14px;color:var(--on-teal);margin-top:18px}
+.cinfo dd{margin:2px 0 0;font:700 23px/1.3 var(--serif);color:var(--sand)}
+.cinfo .btn.line{color:var(--sand)}
+.map{position:relative;border-radius:999px 999px 8px 8px;overflow:hidden;border:1.5px solid rgba(232,163,61,.6)}
 .map svg{width:100%;height:auto}
-.map .btn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;background:var(--card);border-color:var(--card);color:var(--green)}
-.map .btn:hover{background:#fff}
+.map .btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
 
-footer{background:var(--ink);color:#D5DED7;font-size:14px;padding:26px 0}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer{background:var(--deep);color:var(--on-deep);font-size:14px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 
-@media (prefers-reduced-motion:no-preference){
-  .emblem .ring{transform-origin:110px 110px;animation:turn 1.6s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes turn{from{transform:rotate(-80deg);opacity:0}to{transform:none;opacity:1}}
-}
-@media (max-width:960px){
+@media (max-width:1000px){
   .nav{display:none}
-  .why{grid-template-columns:1fr;gap:36px}
-  .gal{grid-template-columns:repeat(2,1fr)}
-  .revs{grid-template-columns:1fr}
-  .cgrid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .panel{padding:56px 24px 64px}
+  .shot{padding:40px 24px 0;background:var(--sand)}
+  .arch{width:min(100%,420px)}
+  .why,.cgrid,.revs{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr 1fr}
+  .crafts{grid-column:1/-1}
 }
-@media (max-width:640px){
+@media (max-width:680px){
   body{font-size:16px}
-  .top .wrap{gap:10px;min-height:64px}
-  .logo{font-size:19px}.logo svg{width:38px;height:38px}.logo small{display:none}
+  .wrap{width:min(1200px,100% - 36px)}
+  .top .wrap{gap:10px;min-height:66px}
+  .logo{font-size:19px}.logo svg{width:32px;height:36px}.logo small{display:none}
   .top .btn{display:none}
-  .arch{border-radius:200px 200px 14px 14px / 150px 150px 14px 14px;padding:52px 18px 44px}
-  .arch::before{inset:9px}.arch::after{inset:15px}
-  .sec{padding:56px 0}
+  .panel{padding:44px 18px 52px}
+  .shot{padding:32px 18px 0}
+  .arch::before{inset:-10px -10px 0 10px;transform:translate(6px,-2px)}
   .plist{grid-template-columns:1fr}
-  .card{outline-offset:-6px}
-  .row h3,.row b{font-size:18px}
-  .gal{gap:14px}
-  .frame{padding:18px 10px 12px}
-  .gal figcaption{font-size:17px}
+  .row h3{font-size:17px}.row b{font-size:21px}
+  .works{grid-template-columns:1fr;gap:28px}
+  .works .a2{margin-bottom:0}
   .ctas .btn{flex:1 1 100%}
+  .map{border-radius:180px 180px 8px 8px}
   .map .btn{position:static;transform:none;width:100%;border-radius:0}
 }
 </style>
@@ -153,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" data-i18n-attr="aria-label:a_logo" aria-label="Dalan Barber — на главную">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 46V22a18 18 0 0 1 36 0v24Z" fill="#1E4636"/><path d="M16 38 32 16M32 38 16 16" stroke="#F6F8F3" stroke-width="2.4"/><circle cx="15" cy="39" r="3.4" fill="none" stroke="#F6F8F3" stroke-width="2"/><circle cx="33" cy="39" r="3.4" fill="none" stroke="#F6F8F3" stroke-width="2"/></svg>
+      <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 43V20a18 18 0 0 1 36 0v23Z" fill="#0F4C5C"/><path d="M8 43V21a12 12 0 0 1 24 0v22" fill="none" stroke="#E8A33D" stroke-width="1.5"/><path d="M14 36 26 18M26 36 14 18" stroke="#F4E9D8" stroke-width="2"/><circle cx="13" cy="37" r="2.6" fill="none" stroke="#F4E9D8" stroke-width="1.6"/><circle cx="27" cy="37" r="2.6" fill="none" stroke="#F4E9D8" stroke-width="1.6"/></svg>
       <span>Dalan Barber<small data-i18n="logo_sub">барбершоп, Баку</small></span>
     </a>
     <nav class="nav" data-i18n-attr="aria-label:a_nav" aria-label="Разделы">
@@ -167,21 +207,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </header>
 
 <main id="top">
-<section class="hero">
-  <div class="wrap">
-    <div class="arch">
-      <svg class="emblem" viewBox="0 0 220 220" role="img" data-i18n-attr="aria-label:a_emblem" aria-label="Эмблема: скрещённые ножницы и бритва">
-        <defs><path id="ringpath" d="M110 110m-86 0a86 86 0 1 1 172 0a86 86 0 1 1-172 0"/></defs>
-        <circle cx="110" cy="110" r="106" fill="none" stroke="#A8823A" stroke-width="2"/>
-        <circle cx="110" cy="110" r="68" fill="#2A5A47" stroke="#A8823A" stroke-width="1.5"/>
-        <g class="ring"><text font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="17" fill="#EEF2EA"><textPath href="#ringpath" textLength="536" lengthAdjust="spacing">DALAN ✦ BARBER ✦ BAKU ✦ DALAN ✦ BARBER ✦ BAKU ✦</textPath></text></g>
-        <g transform="translate(110 112)">
-          <g transform="rotate(-38)"><rect x="-6" y="-56" width="12" height="62" rx="2" fill="#EEF2EA"/><path d="M-6 -56 L6 -56 L6 -40 L-6 -26Z" fill="#C9D6CC"/><rect x="-5" y="6" width="10" height="44" rx="5" fill="#A8823A"/></g>
-          <g transform="rotate(38)"><path d="M-3 -58 L3 -58 L4 4 L-4 4Z" fill="#EEF2EA"/><circle cx="-10" cy="26" r="11" fill="none" stroke="#EEF2EA" stroke-width="5"/><path d="M-2 4 L-6 16" stroke="#EEF2EA" stroke-width="5"/></g>
-          <circle r="4" fill="#A8823A"/>
-        </g>
-      </svg>
-      <h1 data-i18n="h1">Стрижка, борода и бритьё без спешки</h1>
+<section class="hero" aria-labelledby="h1">
+  <div class="panel">
+    <div>
+      <h1 id="h1" data-i18n="h1">Стрижка, борода и бритьё <em>без спешки</em></h1>
       <p class="lead" data-i18n="lead">Барбершоп в центре Баку. Горячее полотенце, опасная бритва и чай, пока ждёте. Записывайтесь на удобное время.</p>
       <div class="ctas">
         <a class="btn" href="#">
@@ -191,137 +220,136 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg>
           <span data-i18n="cta_call">Позвонить</span></a>
       </div>
-      <p class="hours" data-i18n="hours">Пн–Сб 10:00–21:00, Вс 11:00–19:00</p>
+      <p class="hours"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E8A33D" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="hours">Пн–Сб 10:00–21:00, Вс 11:00–19:00</span></p>
+    </div>
+  </div>
+  <div class="shot">
+    <div class="arch">
+      <img src="barber-2-hero.jpg" data-i18n-attr="alt:a_hero" alt="Барбер ножницами подравнивает бороду клиента, откинувшегося в кресле" width="1500" height="1000" fetchpriority="high">
     </div>
   </div>
 </section>
 
 <section class="sec" id="prices" aria-labelledby="h-prices">
   <div class="wrap">
-    <div class="title">
-      <h2 id="h-prices" data-i18n="h_prices">Прейскурант</h2>
-      <svg class="orn" viewBox="0 0 180 18" aria-hidden="true"><path d="M0 9H70M110 9H180" stroke="#A8823A" stroke-width="1.5"/><path d="M90 1 98 9 90 17 82 9Z" fill="#8E2F24"/><circle cx="76" cy="9" r="2.5" fill="#A8823A"/><circle cx="104" cy="9" r="2.5" fill="#A8823A"/></svg>
+    <div class="prices-head">
+      <div>
+        <h2 id="h-prices" class="h2" data-i18n="h_prices">Прейскурант</h2>
+        <svg class="orn" viewBox="0 0 132 20" aria-hidden="true" fill="none" stroke-width="1.5"><path d="M2 19V11a8 8 0 0 1 16 0v8M24 19V11a8 8 0 0 1 16 0v8M46 19V11a8 8 0 0 1 16 0v8" stroke="#C0573E"/><path d="M70 12H130" stroke="#0F4C5C"/></svg>
+      </div>
+      <p class="note" data-i18n="note">Цены — пример для демо-страницы, не предложение.</p>
     </div>
-    <div class="card">
-      <ul class="plist">
-        <li><div class="row"><h3 data-i18n="s1">Стрижка</h3><span class="dots"></span><b>25 AZN</b></div><p data-i18n="s1d">Ножницы и машинка, мытьё, укладка</p></li>
-        <li><div class="row"><h3 data-i18n="s2">Стрижка и борода</h3><span class="dots"></span><b>35 AZN</b></div><p data-i18n="s2d">Полный комплекс, около 80 минут</p></li>
-        <li><div class="row"><h3 data-i18n="s3">Стрижка машинкой</h3><span class="dots"></span><b>15 AZN</b></div><p data-i18n="s3d">Одна насадка, окантовка</p></li>
-        <li><div class="row"><h3 data-i18n="s4">Бритьё с горячим полотенцем</h3><span class="dots"></span><b>20 AZN</b></div><p data-i18n="s4d">Опасная бритва, распаривание, бальзам</p></li>
-        <li><div class="row"><h3 data-i18n="s5">Борода</h3><span class="dots"></span><b>15 AZN</b></div><p data-i18n="s5d">Форма, контур бритвой, масло</p></li>
-        <li><div class="row"><h3 data-i18n="s6">Отец и сын</h3><span class="dots"></span><b>35 AZN</b></div><p data-i18n="s6d">Две стрижки в одно время</p></li>
-        <li><div class="row"><h3 data-i18n="s7">Детская стрижка</h3><span class="dots"></span><b>15 AZN</b></div><p data-i18n="s7d">До 12 лет</p></li>
-        <li><div class="row"><h3 data-i18n="s8">Уход за лицом</h3><span class="dots"></span><b>10 AZN</b></div><p data-i18n="s8d">Очищающая маска и горячий компресс</p></li>
+    <ul class="plist">
+      <li><div class="row"><h3 data-i18n="s1">Стрижка</h3><span class="dots"></span><b>25 AZN</b></div><p data-i18n="s1d">Ножницы и машинка, мытьё, укладка</p></li>
+      <li><div class="row"><h3 data-i18n="s2">Стрижка и борода</h3><span class="dots"></span><b>35 AZN</b></div><p data-i18n="s2d">Полный комплекс, около 80 минут</p></li>
+      <li><div class="row"><h3 data-i18n="s3">Стрижка машинкой</h3><span class="dots"></span><b>15 AZN</b></div><p data-i18n="s3d">Одна насадка, окантовка</p></li>
+      <li><div class="row"><h3 data-i18n="s4">Бритьё с горячим полотенцем</h3><span class="dots"></span><b>20 AZN</b></div><p data-i18n="s4d">Опасная бритва, распаривание, бальзам</p></li>
+      <li><div class="row"><h3 data-i18n="s5">Борода</h3><span class="dots"></span><b>15 AZN</b></div><p data-i18n="s5d">Форма, контур бритвой, масло</p></li>
+      <li><div class="row"><h3 data-i18n="s6">Отец и сын</h3><span class="dots"></span><b>35 AZN</b></div><p data-i18n="s6d">Две стрижки в одно время</p></li>
+      <li><div class="row"><h3 data-i18n="s7">Детская стрижка</h3><span class="dots"></span><b>15 AZN</b></div><p data-i18n="s7d">До 12 лет</p></li>
+      <li><div class="row"><h3 data-i18n="s8">Уход за лицом</h3><span class="dots"></span><b>10 AZN</b></div><p data-i18n="s8d">Очищающая маска и горячий компресс</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec dark" id="why" aria-labelledby="h-why">
+  <div class="wrap why">
+    <div>
+      <h2 id="h-why" class="h2" data-i18n="h_why">Почему у нас <em>уютно</em></h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 56 64" aria-hidden="true" fill="none" stroke="#E8A33D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 63V28a26 26 0 0 1 52 0v35"/><path d="M19 32h14l-1.5 7c2 2 2.5 5 1 8l1.5 8H19l1.5-8c-1.5-3-1-6 1-8Z"/><path d="M23 18c-2 3 2 4 0 7M29 18c-2 3 2 4 0 7"/></svg>
+          <h3 data-i18n="w1">Чай и тишина</h3>
+          <p data-i18n="w1d">Армуды с чаем, пока ждёте. Без громкой музыки, можно спокойно поговорить или помолчать.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 64" aria-hidden="true" fill="none" stroke="#E8A33D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 63V28a26 26 0 0 1 52 0v35"/><path d="M14 36c8-4 20-4 28 0v5c-8 4-20 4-28 0ZM16 48c7 3 17 3 24 0M18 55c6 2 14 2 20 0"/><path d="M24 20c-2 3 2 4 0 7M32 20c-2 3 2 4 0 7"/></svg>
+          <h3 data-i18n="w2">Горячее полотенце</h3>
+          <p data-i18n="w2d">Классическое бритьё по старой школе: распаривание, пена из помазка, бритва и бальзам.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 56 64" aria-hidden="true" fill="none" stroke="#E8A33D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 63V28a26 26 0 0 1 52 0v35"/><circle cx="28" cy="40" r="12"/><path d="M28 33v7l5 3"/></svg>
+          <h3 data-i18n="w3">Точно ко времени</h3>
+          <p data-i18n="w3d">Записываем через WhatsApp или Telegram и напоминаем за час. Говорим по-русски, по-азербайджански и по-английски.</p>
+        </li>
       </ul>
     </div>
-    <p class="note" data-i18n="note">Цены — пример для демо-страницы, не предложение.</p>
-  </div>
-</section>
-
-<section class="sec" id="why" aria-labelledby="h-why" style="padding-top:24px">
-  <div class="wrap">
-    <div class="title"><h2 id="h-why" data-i18n="h_why">Почему у нас уютно</h2></div>
-    <div class="why">
-      <div>
-        <svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="#F6F8F3" stroke="#1E4636" stroke-width="2"/><path d="M28 40h30v14a15 15 0 0 1-30 0Z" fill="none" stroke="#1E4636" stroke-width="3"/><path d="M58 44h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#1E4636" stroke-width="3"/><path d="M36 22c-3 5 3 7 0 12M46 20c-3 5 3 7 0 12" stroke="#8E2F24" stroke-width="2.5" fill="none"/><path d="M24 70h44" stroke="#A8823A" stroke-width="3"/></svg>
-        <h3 data-i18n="w1">Чай и тишина</h3>
-        <p data-i18n="w1d">Армуды с чаем, пока ждёте. Без громкой музыки, можно спокойно поговорить или помолчать.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="#F6F8F3" stroke="#1E4636" stroke-width="2"/><path d="M20 34c10-6 42-6 52 0v6c-10 6-42 6-52 0Z" fill="none" stroke="#1E4636" stroke-width="3"/><path d="M24 50c8 5 36 5 44 0M28 60c6 4 30 4 36 0" stroke="#1E4636" stroke-width="3" fill="none"/><path d="M40 22c-2 4 2 5 0 9M52 22c-2 4 2 5 0 9" stroke="#8E2F24" stroke-width="2.5" fill="none"/></svg>
-        <h3 data-i18n="w2">Горячее полотенце</h3>
-        <p data-i18n="w2d">Классическое бритьё по старой школе: распаривание, пена из помазка, бритва и бальзам.</p>
-      </div>
-      <div>
-        <svg viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="#F6F8F3" stroke="#1E4636" stroke-width="2"/><rect x="26" y="24" width="40" height="46" rx="3" fill="none" stroke="#1E4636" stroke-width="3"/><path d="M26 36h40M38 24v-4h16v4" stroke="#1E4636" stroke-width="3" fill="none"/><path d="M36 52l7 7 13-14" stroke="#8E2F24" stroke-width="3.5" fill="none"/></svg>
-        <h3 data-i18n="w3">Точно ко времени</h3>
-        <p data-i18n="w3d">Записываем через WhatsApp или Telegram и напоминаем за час. Говорим по-русски, по-азербайджански и по-английски.</p>
-      </div>
+    <div class="arch">
+      <img src="barber-2-g2.jpg" data-i18n-attr="alt:a_g2" alt="Ряд старинных барберских кресел с хромом и кожей в полутёмном зале" width="900" height="1125" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="sec" id="works" aria-labelledby="h-works" style="padding-top:24px">
+<section class="sec" id="works" aria-labelledby="h-works">
   <div class="wrap">
-    <div class="title">
-      <h2 id="h-works" data-i18n="h_works">Ремесло мастеров</h2>
-      <p data-i18n="works_p">Здесь будут фото ваших работ. На демо — иллюстрации инструментов.</p>
+    <div class="prices-head">
+      <div>
+        <h2 id="h-works" class="h2" data-i18n="h_works">Ремесло <em>мастеров</em></h2>
+        <svg class="orn" viewBox="0 0 132 20" aria-hidden="true" fill="none" stroke-width="1.5"><path d="M2 19V11a8 8 0 0 1 16 0v8M24 19V11a8 8 0 0 1 16 0v8M46 19V11a8 8 0 0 1 16 0v8" stroke="#C0573E"/><path d="M70 12H130" stroke="#0F4C5C"/></svg>
+      </div>
     </div>
-    <div class="gal">
+    <div class="works">
       <figure>
-        <div class="frame"><svg viewBox="0 0 120 160" role="img" data-i18n-attr="aria-label:a_g1" aria-label="Иллюстрация: ножницы">
-          <path d="M54 12 L62 96 L56 98Z" fill="#1E4636"/><path d="M70 10 L60 96 L66 98Z" fill="#2A5A47"/>
-          <circle cx="44" cy="122" r="16" fill="none" stroke="#8E2F24" stroke-width="7"/><circle cx="78" cy="124" r="16" fill="none" stroke="#8E2F24" stroke-width="7"/>
-          <path d="M58 98 50 108M64 98 72 110" stroke="#8E2F24" stroke-width="7"/><circle cx="61" cy="96" r="3.5" fill="#A8823A"/></svg></div>
+        <div class="a1"><img src="barber-2-g3.jpg" data-i18n-attr="alt:a_g3" alt="Барбер в шляпе расчёской и ножницами укладывает клиенту стрижку с фейдом" width="900" height="1350" loading="lazy"></div>
         <figcaption data-i18n="g1">Стрижка ножницами<span>Классика и текстура</span></figcaption>
       </figure>
       <figure>
-        <div class="frame"><svg viewBox="0 0 120 160" role="img" data-i18n-attr="aria-label:a_g2" aria-label="Иллюстрация: опасная бритва">
-          <rect x="50" y="62" width="20" height="90" rx="10" fill="#8E2F24"/><path d="M54 70h12" stroke="#E4EAE1" stroke-width="2"/>
-          <path d="M52 66 L44 14 Q42 6 50 6 L68 8 Q74 9 72 18 L66 66Z" fill="#C9D6CC" stroke="#1E4636" stroke-width="2.5"/><path d="M44 14 L52 66" stroke="#1E4636" stroke-width="4"/>
-          <circle cx="60" cy="68" r="4" fill="#A8823A"/></svg></div>
-        <figcaption data-i18n="g2">Бритьё<span>Опасная бритва и бальзам</span></figcaption>
+        <div class="a2"><img src="barber-2-g1.jpg" data-i18n-attr="alt:a_g1" alt="Мастер машинкой выводит чёткий переход на затылке клиента" width="900" height="600" loading="lazy"></div>
+        <figcaption data-i18n="g5">Стрижка машинкой<span>Чёткий переход и окантовка</span></figcaption>
       </figure>
-      <figure>
-        <div class="frame"><svg viewBox="0 0 120 160" role="img" data-i18n-attr="aria-label:a_g3" aria-label="Иллюстрация: помазок">
-          <path d="M60 10C30 10 24 42 38 70h44C96 42 90 10 60 10Z" fill="#C9D6CC" stroke="#1E4636" stroke-width="2.5"/><path d="M48 30c4-6 10-8 18-6" stroke="#B7C3B9" stroke-width="3" fill="none"/>
-          <rect x="40" y="70" width="40" height="10" fill="#A8823A"/><path d="M44 80h32l-4 54a6 6 0 0 1-6 6H54a6 6 0 0 1-6-6Z" fill="#1E4636"/><path d="M42 146h36" stroke="#1E4636" stroke-width="5" stroke-linecap="round"/></svg></div>
-        <figcaption data-i18n="g3">Борода<span>Форма, контур, уход</span></figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><svg viewBox="0 0 120 160" role="img" data-i18n-attr="aria-label:a_g4" aria-label="Иллюстрация: флакон одеколона">
-          <rect x="50" y="18" width="20" height="16" rx="2" fill="#8E2F24"/><rect x="54" y="34" width="12" height="12" fill="#A8823A"/>
-          <path d="M34 60q0-14 26-14t26 14v70q0 12-12 12H46q-12 0-12-12Z" fill="#2A5A47"/><path d="M42 66q0-10 18-10" stroke="#E4EAE1" stroke-width="3" fill="none" opacity=".7"/>
-          <rect x="42" y="84" width="36" height="30" rx="2" fill="#F6F8F3"/><path d="M48 94h24M52 102h16" stroke="#1E4636" stroke-width="2.5"/></svg></div>
-        <figcaption data-i18n="g4">Укладка<span>Глина, паста, одеколон</span></figcaption>
-      </figure>
+      <div class="crafts">
+        <p class="sub" data-i18n="works_p">Здесь будут фото ваших работ. На демо — атмосферные снимки барбершопа.</p>
+        <ul>
+          <li data-i18n="g2">Бритьё<span>Опасная бритва и бальзам</span></li>
+          <li data-i18n="g3">Борода<span>Форма, контур, уход</span></li>
+          <li data-i18n="g4">Укладка<span>Глина, паста, одеколон</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="reviews" aria-labelledby="h-rev" style="padding-top:24px">
+<section class="sec revsec" id="reviews" aria-labelledby="h-rev">
   <div class="wrap">
-    <div class="title">
-      <h2 id="h-rev" data-i18n="h_rev">Отзывы гостей</h2>
-      <p data-i18n="rev_p">Примеры отзывов для демо — не настоящие.</p>
-    </div>
+    <h2 id="h-rev" class="h2" data-i18n="h_rev">Отзывы гостей</h2>
+    <p class="sub" data-i18n="rev_p">Примеры отзывов для демо — не настоящие.</p>
     <div class="revs">
-      <figure class="rev"><blockquote data-i18n="r1">«Пришёл перед свадьбой брата, ушёл с идеальной бородой. Чай был кстати».</blockquote><figcaption><b data-i18n="nm1">Руслан</b><span data-i18n="r_ex">пример отзыва</span></figcaption></figure>
-      <figure class="rev"><blockquote data-i18n="r2">«Мастер говорит по-английски, всё объяснил. Бритьё с полотенцем — лучшее за поездку».</blockquote><figcaption>Michael<span data-i18n="r_ex2">пример отзыва</span></figcaption></figure>
-      <figure class="rev"><blockquote data-i18n="r3">«Хожу с сыном по субботам. Записывают точно, ждать не приходится».</blockquote><figcaption><b data-i18n="nm3">Эльчин</b><span data-i18n="r_ex3">пример отзыва</span></figcaption></figure>
+      <figure class="rev big"><blockquote data-i18n="r2">«Мастер говорит по-английски, всё объяснил. Бритьё с полотенцем — лучшее за поездку».</blockquote><figcaption>Michael<span data-i18n="r_ex2">пример отзыва</span></figcaption></figure>
+      <div class="side">
+        <figure class="rev"><blockquote data-i18n="r1">«Пришёл перед свадьбой брата, ушёл с идеальной бородой. Чай был кстати».</blockquote><figcaption><b data-i18n="nm1">Руслан</b><span data-i18n="r_ex">пример отзыва</span></figcaption></figure>
+        <figure class="rev"><blockquote data-i18n="r3">«Хожу с сыном по субботам. Записывают точно, ждать не приходится».</blockquote><figcaption><b data-i18n="nm3">Эльчин</b><span data-i18n="r_ex3">пример отзыва</span></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec contact" id="contacts" aria-labelledby="h-contacts">
-  <div class="wrap">
-    <div class="title"><h2 id="h-contacts" data-i18n="h_contacts">Как нас найти</h2></div>
-    <div class="cgrid">
-      <div class="cinfo">
-        <dl>
-          <dt data-i18n="c_addr">Адрес</dt><dd data-i18n="addr">Баку, ул. Примерная, 1</dd>
-          <dt data-i18n="c_hours">Часы работы</dt><dd data-i18n="hours2">Пн–Сб 10:00–21:00, Вс 11:00–19:00</dd>
-          <dt data-i18n="c_phone">Телефон</dt><dd>+994 50 000 00 00</dd>
-        </dl>
-        <div class="ctas">
-          <a class="btn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 0 1 12 4Z"/></svg>WhatsApp</a>
-          <a class="btn line" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.6 2.9 10.8c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.1ZM9.3 13.6l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2Z"/></svg>Telegram</a>
-          <a class="btn line" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span data-i18n="cta_call2">Позвонить</span></a>
-        </div>
+  <div class="wrap cgrid">
+    <div class="cinfo">
+      <h2 id="h-contacts" class="h2" data-i18n="h_contacts">Как нас <em>найти</em></h2>
+      <dl>
+        <dt data-i18n="c_addr">Адрес</dt><dd data-i18n="addr">Баку, ул. Примерная, 1</dd>
+        <dt data-i18n="c_hours">Часы работы</dt><dd data-i18n="hours2">Пн–Сб 10:00–21:00, Вс 11:00–19:00</dd>
+        <dt data-i18n="c_phone">Телефон</dt><dd>+994 50 000 00 00</dd>
+      </dl>
+      <div class="ctas">
+        <a class="btn" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.8.7.8-2.7-.2-.3A8 8 0 0 1 12 4Z"/></svg>WhatsApp</a>
+        <a class="btn line" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 3.6 2.9 10.8c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.1ZM9.3 13.6l9.2-5.8c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2Z"/></svg>Telegram</a>
+        <a class="btn line" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg><span data-i18n="cta_call2">Позвонить</span></a>
       </div>
-      <div class="map">
-        <svg viewBox="0 0 560 420" role="img" data-i18n-attr="aria-label:a_map" aria-label="Схема проезда (условная карта)">
-          <rect width="560" height="420" fill="#E4EAE1"/>
-          <path d="M0 330 Q140 300 280 322 T560 316 V420 H0Z" fill="#A9C2C4"/>
-          <path d="M0 352 Q140 324 280 344 T560 338" stroke="#F6F8F3" stroke-width="2" fill="none" opacity=".7"/>
-          <path d="M40 0 Q70 120 50 300M160 0 Q190 140 150 310M300 0 Q270 160 310 320M440 0 Q420 150 460 316M0 90 Q260 70 560 110M0 200 Q280 220 560 190" stroke="#F6F8F3" stroke-width="14" fill="none"/>
-          <path d="M100 120 Q140 150 120 200M220 100 Q240 150 230 210M360 120 Q380 160 370 200" stroke="#F6F8F3" stroke-width="6" fill="none"/>
-          <text x="330" y="182" font-family="Nunito, Segoe UI, sans-serif" font-size="14" fill="#4B5C54" data-i18n="map_st">ул. Примерная</text>
-          <text x="40" y="392" font-family="Nunito, Segoe UI, sans-serif" font-size="14" fill="#1E4636" data-i18n="map_sea">Бульвар и море</text>
-          <g transform="translate(232 160)"><path d="M0 -48C-17 -48 -28 -35 -28 -20C-28 0 0 24 0 24S28 0 28 -20C28 -35 17 -48 0 -48Z" fill="#8E2F24"/><circle cy="-21" r="9" fill="#F6F8F3"/></g>
-        </svg>
-        <a class="btn" href="#" data-i18n="open_map">Открыть в картах</a>
-      </div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 560 460" role="img" data-i18n-attr="aria-label:a_map" aria-label="Схема проезда (условная карта)">
+        <rect width="560" height="460" fill="#F4E9D8"/>
+        <path d="M0 360 Q140 330 280 352 T560 346 V460 H0Z" fill="#6FA3AC"/>
+        <path d="M0 384 Q140 356 280 376 T560 370" stroke="#F4E9D8" stroke-width="2" fill="none" opacity=".7"/>
+        <path d="M40 0 Q70 140 50 330M160 0 Q190 160 150 340M300 0 Q270 180 310 350M440 0 Q420 170 460 346M0 120 Q260 100 560 140M0 230 Q280 250 560 220" stroke="#EADBC3" stroke-width="14" fill="none"/>
+        <path d="M100 150 Q140 180 120 230M220 130 Q240 180 230 240M360 150 Q380 190 370 230" stroke="#EADBC3" stroke-width="6" fill="none"/>
+        <text x="330" y="212" font-family="Manrope, Segoe UI, sans-serif" font-size="14" fill="#3F5A60" data-i18n="map_st">ул. Примерная</text>
+        <text x="40" y="428" font-family="Manrope, Segoe UI, sans-serif" font-size="14" fill="#0B2A33" data-i18n="map_sea">Бульвар и море</text>
+        <g transform="translate(232 190)"><path d="M0 -48C-17 -48 -28 -35 -28 -20C-28 0 0 24 0 24S28 0 28 -20C28 -35 17 -48 0 -48Z" fill="#C0573E"/><circle cy="-21" r="9" fill="#F4E9D8"/></g>
+      </svg>
+      <a class="btn" href="#" data-i18n="open_map">Открыть в картах</a>
     </div>
   </div>
 </section>
@@ -331,6 +359,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <span data-i18n="foot">© Dalan Barber. Вымышленный бизнес.</span>
     <span data-i18n="demo2">Демо-проект VIKS AI AGENCY — данные вымышлены</span>
+    <span data-i18n="photo">Фото: Unsplash</span>
   </div>
 </footer>
 
@@ -344,9 +373,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     demo2:'VIKS AI AGENCY demo project — all data is fictional',
     a_logo:'Dalan Barber — home', logo_sub:'barbershop, Baku', a_nav:'Sections', a_lang:'Site language',
     n1:'Prices', n2:'Work', n3:'Reviews', n4:'Contacts', book:'Book now',
-    a_emblem:'Emblem: crossed scissors and razor',
-    h1:'Haircuts, beards and shaves, done slowly and properly',
+    h1:'Haircuts, beards and shaves, <em>done slowly and properly</em>',
     lead:'A barbershop in central Baku. Hot towels, a straight razor and tea while you wait. Book a time that suits you.',
+    a_hero:'A barber trims the beard of a client reclining in the chair with scissors',
     cta_wa:'Book on WhatsApp', cta_call:'Call us', cta_call2:'Call us',
     hours:'Mon–Sat 10:00–21:00, Sun 11:00–19:00', hours2:'Mon–Sat 10:00–21:00, Sun 11:00–19:00',
     h_prices:'Price list',
@@ -359,22 +388,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     s7:'Kids haircut', s7d:'Up to 12 years old',
     s8:'Face care', s8d:'Cleansing mask and hot compress',
     note:'Prices are an example for this demo page, not an offer.',
-    h_why:'Why it feels like home',
+    h_why:'Why it feels <em>like home</em>',
     w1:'Tea and quiet', w1d:'Tea in an armudu glass while you wait. No loud music, so you can talk or simply rest.',
     w2:'Hot towel', w2d:'An old-school shave: steam, lather from a brush, a straight razor and balm.',
     w3:'Right on time', w3d:'Book on WhatsApp or Telegram and we remind you an hour before. We speak Russian, Azerbaijani and English.',
-    h_works:'The craft', works_p:'Photos of your work will go here. The demo shows illustrations of the tools.',
-    a_g1:'Illustration: scissors', a_g2:'Illustration: straight razor', a_g3:'Illustration: shaving brush', a_g4:'Illustration: cologne bottle',
-    g1:'Scissor cuts<span>Classic and textured</span>', g2:'Shaves<span>Straight razor and balm</span>', g3:'Beards<span>Shape, line, care</span>', g4:'Styling<span>Clay, paste, cologne</span>',
+    h_works:'The <em>craft</em>', works_p:'Photos of your work will go here. The demo shows atmosphere shots of a barbershop.',
+    a_g1:'A barber uses clippers to cut a sharp fade at the back of a client’s head', a_g2:'A row of vintage barber chairs with chrome and leather in a dim room', a_g3:'A barber in a hat styles a client’s fade haircut with a comb and scissors',
+    g1:'Scissor cuts<span>Classic and textured</span>', g2:'Shaves<span>Straight razor and balm</span>', g3:'Beards<span>Shape, line, care</span>', g4:'Styling<span>Clay, paste, cologne</span>', g5:'Clipper cuts<span>A sharp fade and clean edges</span>',
     h_rev:'Guest reviews', rev_p:'Sample reviews for the demo, not real ones.',
     r1:'“Came in before my brother’s wedding and left with a perfect beard. The tea was a nice touch.”',
     r2:'“The barber speaks English and explained everything. The hot towel shave was the best part of my trip.”',
     r3:'“I come with my son on Saturdays. They book exact times, so we never wait.”',
     r_ex:'sample review', r_ex2:'sample review', r_ex3:'sample review',
-    h_contacts:'How to find us', c_addr:'Address', addr:'1 Primernaya St, Baku', c_hours:'Opening hours', c_phone:'Phone',
+    h_contacts:'How to <em>find us</em>', c_addr:'Address', addr:'1 Primernaya St, Baku', c_hours:'Opening hours', c_phone:'Phone',
     a_map:'Directions (illustrative map)', map_st:'Primernaya St', map_sea:'Boulevard and sea', open_map:'Open in maps',
-    nm1:"Ruslan", nm3:"Elchin",
-    foot:'© Dalan Barber. A fictional business.'
+    nm1:'Ruslan', nm3:'Elchin',
+    foot:'© Dalan Barber. A fictional business.', photo:'Photos: Unsplash'
   };
   var ru={};
   var nodes=document.querySelectorAll('[data-i18n]');

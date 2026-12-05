@@ -4,58 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Примеры сайтов — VIKS AI AGENCY</title>
-<link rel="stylesheet" href="portfolio.css">
+<meta name="description" content="Восемь демо-сайтов для барбершопов, салонов красоты, автосервисов и кафе. У каждого свой цвет, шрифт и характер.">
+<link rel="stylesheet" href="fonts.css">
 <style>
-  :root{--bg:#f6f5f2;--card:#fff;--ink:#1b1b1f;--muted:#5d5d66;--line:#e4e2dc;--accent:#2f5bea}
-  @media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e22;--ink:#f1f0ec;--muted:#a9a8b0;--line:#2e2e34;--accent:#7f9cff}}
+  :root{--bg:#14121A;--ink:#F5F1EA;--muted:#B9B2C3;--line:#2C2836;--hot:#FF5A3C;--sun:#FFC72C}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.5}
-  .wrap{max-width:1080px;margin:0 auto;padding:40px 16px 56px}
-  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
-  .lead{color:var(--muted);max-width:640px;margin:0 0 8px}
-  .note{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:8px 0 32px}
-  h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:32px 0 12px;font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
-  a.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;min-height:44px;transition:transform .15s,border-color .15s}
-  a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--accent);outline:none}
-  .name{font-size:20px;font-weight:700}
-  .meta{font-size:14px;color:var(--muted)}
-  .tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--accent);margin-top:6px}
-  footer{margin-top:48px;font-size:13px;color:var(--muted)}
-  @media (prefers-reduced-motion:reduce){a.card{transition:none}}
+  ::selection{background:var(--sun);color:#14121A}
+  html{scrollbar-color:#4A4458 var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,"Segoe UI",system-ui,sans-serif;line-height:1.55}
+  .wrap{max-width:1200px;margin:0 auto;padding:56px 20px 64px}
+  header{display:grid;gap:18px;margin-bottom:44px}
+  h1{font-family:Unbounded,Manrope,sans-serif;font-weight:800;font-size:clamp(32px,6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:15ch}
+  h1 em{font-style:normal;color:var(--sun)}
+  .lead{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:60ch;margin:0}
+  .note{justify-self:start;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+  a.card{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:var(--c1);min-height:44px;transition:transform .2s ease}
+  a.card:hover{transform:translateY(-4px)}
+  a.card:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+  .shot{aspect-ratio:4/3;overflow:hidden;position:relative}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--c1) 100%)}
+  .body{padding:4px 20px 20px;display:grid;gap:6px;position:relative}
+  .name{font-family:var(--f);font-size:28px;line-height:1.1;color:var(--c3)}
+  .meta{font-size:14px;color:rgba(255,255,255,.86)}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .sw{display:flex;gap:6px}
+  .sw i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+  footer{margin-top:56px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  @media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Примеры сайтов-визиток</h1>
-  <p class="lead">Восемь одностраничных сайтов для малого бизнеса: барбершопы, салоны красоты, автосервисы и кафе. Каждый адаптирован под телефон, с кнопками связи, ценами и картой.</p>
-  <span class="note">Демо-проекты VIKS AI AGENCY — названия, адреса, цены и телефоны вымышлены</span>
+  <header>
+    <h1>Сайты, которые <em>хочется открыть</em></h1>
+    <p class="lead">Восемь одностраничных сайтов для малого бизнеса: барбершопы, салоны красоты, автосервисы и кафе. У каждого свой цвет, шрифт и характер. Всё адаптировано под телефон: кнопки связи, цены, запись в один клик.</p>
+    <span class="note">Демо-проекты VIKS AI AGENCY — названия, адреса, цены и телефоны вымышлены</span>
+  </header>
 
-  <h2>Барбершопы</h2>
   <div class="grid">
-    <a class="card" href="barber-1.html"><span class="name">КРОМКА</span><span class="meta">Москва · тёмный, брутальный стиль</span><span class="tag">RU</span></a>
-    <a class="card" href="barber-2.html"><span class="name">Dalan Barber</span><span class="meta">Баку · светлый винтаж</span><span class="tag">RU / EN</span></a>
+    <a class="card" href="barber-1.html" style="--c1:#5B1A1E;--c3:#C9A45C;--f:Oswald,sans-serif">
+      <div class="shot"><img src="barber-1-hero.jpg" alt="Барбершоп КРОМКА — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name">КРОМКА</span><span class="meta">Барбершоп · Москва · бордо и латунь</span>
+        <span class="row"><span class="sw"><i style="background:#5B1A1E"></i><i style="background:#C9A45C"></i><i style="background:#F3E9DA"></i></span><span class="tag">RU</span></span></div>
+    </a>
+    <a class="card" href="barber-2.html" style="--c1:#0F4C5C;--c3:#E8A33D;--f:'Playfair Display',serif">
+      <div class="shot"><img src="barber-2-hero.jpg" alt="Барбершоп Dalan Barber — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name">Dalan Barber</span><span class="meta">Барбершоп · Баку · бирюза и шафран</span>
+        <span class="row"><span class="sw"><i style="background:#0F4C5C"></i><i style="background:#E8A33D"></i><i style="background:#C0573E"></i></span><span class="tag">RU / EN</span></span></div>
+    </a>
+    <a class="card" href="salon-1.html" style="--c1:#B3123E;--c3:#FADADD;--f:'Cormorant Garamond',serif">
+      <div class="shot"><img src="salon-1-hero.jpg" alt="Студия Лунка — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name"><i>Лунка</i></span><span class="meta">Ногти, брови, ресницы · Санкт-Петербург</span>
+        <span class="row"><span class="sw"><i style="background:#B3123E"></i><i style="background:#FADADD"></i><i style="background:#E9B9A8"></i></span><span class="tag">RU</span></span></div>
+    </a>
+    <a class="card" href="salon-2.html" style="--c1:#8E1B3A;--c3:#E6B8A2;--f:Prata,serif">
+      <div class="shot"><img src="salon-2-hero.jpg" alt="Студия Ləl — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name">Ləl</span><span class="meta">Волосы и макияж · Баку · гранат и розовое золото</span>
+        <span class="row"><span class="sw"><i style="background:#8E1B3A"></i><i style="background:#E6B8A2"></i><i style="background:#0E6B5C"></i></span><span class="tag">RU / EN</span></span></div>
+    </a>
+    <a class="card" href="auto-1.html" style="--c1:#1C1F24;--c3:#FFC72C;--f:Unbounded,sans-serif">
+      <div class="shot"><img src="auto-1-hero.jpg" alt="Автосервис Шестерня — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name">Шестерня</span><span class="meta">ТО и шиномонтаж · Мытищи · калькулятор цены</span>
+        <span class="row"><span class="sw"><i style="background:#FFC72C"></i><i style="background:#1C1F24"></i><i style="background:#1E5EFF"></i></span><span class="tag">RU</span></span></div>
+    </a>
+    <a class="card" href="auto-2.html" style="--c1:#0B0F1A;--c3:#22D3EE;--f:'Russo One',sans-serif">
+      <div class="shot"><img src="auto-2-hero.jpg" alt="Детейлинг Parıltı — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name">Parıltı</span><span class="meta">Детейлинг и полировка · Баку · до/после</span>
+        <span class="row"><span class="sw"><i style="background:#22D3EE"></i><i style="background:#E0457B"></i><i style="background:#C9D1D9"></i></span><span class="tag">RU / EN</span></span></div>
+    </a>
+    <a class="card" href="cafe-1.html" style="--c1:#3A2418;--c3:#FFD95A;--f:Lora,serif">
+      <div class="shot"><img src="cafe-1-hero.jpg" alt="Кафе Иртә — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name"><i>Иртә</i></span><span class="meta">Кафе завтраков · Казань · масло и томаты</span>
+        <span class="row"><span class="sw"><i style="background:#FFD95A"></i><i style="background:#E4472B"></i><i style="background:#4E8A3E"></i></span><span class="tag">RU</span></span></div>
+    </a>
+    <a class="card" href="cafe-2.html" style="--c1:#1D2A57;--c3:#F2A900;--f:Philosopher,serif">
+      <div class="shot"><img src="cafe-2-hero.jpg" alt="Ресторан Zirə — превью" width="1500" height="1000" loading="lazy"></div>
+      <div class="body"><span class="name">Zirə</span><span class="meta">Азербайджанская кухня · Баку · шафран и гранат</span>
+        <span class="row"><span class="sw"><i style="background:#F2A900"></i><i style="background:#A4161A"></i><i style="background:#2E6B3F"></i></span><span class="tag">RU / EN</span></span></div>
+    </a>
   </div>
 
-  <h2>Салоны красоты</h2>
-  <div class="grid">
-    <a class="card" href="salon-1.html"><span class="name">Лунка</span><span class="meta">Санкт-Петербург · ногти, брови, ресницы</span><span class="tag">RU</span></a>
-    <a class="card" href="salon-2.html"><span class="name">Ləl</span><span class="meta">Баку · премиальный салон</span><span class="tag">RU / EN</span></a>
-  </div>
-
-  <h2>Автосервисы</h2>
-  <div class="grid">
-    <a class="card" href="auto-1.html"><span class="name">Шестерня</span><span class="meta">Мытищи · ТО и шиномонтаж, калькулятор</span><span class="tag">RU</span></a>
-    <a class="card" href="auto-2.html"><span class="name">Parıltı</span><span class="meta">Баку · детейлинг и полировка</span><span class="tag">RU / EN</span></a>
-  </div>
-
-  <h2>Кафе</h2>
-  <div class="grid">
-    <a class="card" href="cafe-1.html"><span class="name">Иртә</span><span class="meta">Казань · кафе завтраков</span><span class="tag">RU</span></a>
-    <a class="card" href="cafe-2.html"><span class="name">Zirə</span><span class="meta">Баку · восточная кухня</span><span class="tag">RU / EN</span></a>
-  </div>
-
-  <footer>VIKS AI AGENCY · сайты-визитки для малого бизнеса</footer>
+  <footer><span>VIKS AI AGENCY · сайты для малого бизнеса</span><span>Фото: Unsplash · Шрифты: Google Fonts (SIL OFL)</span></footer>
 </div>
 </body>
 </html>
